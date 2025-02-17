@@ -1,10 +1,64 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35707.178 d17.12
+VisualStudioVersion = 17.12.35707.178
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B0DC98D5-0A54-498A-9671-48F656419E26}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CE067A2C-520A-4A9D-BF2B-AD7D25320DE2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarberShop.API", "src\BarberShop.API\BarberShop.API.csproj", "{93DFF966-5442-416A-A52F-E440D11C2D57}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarberShop.Communication", "src\BarberShop.Communication\BarberShop.Communication.csproj", "{6B187671-3FD7-4AF3-852F-71461278D89A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarberShop.Application", "src\BarberShop.Application\BarberShop.Application.csproj", "{5EEEABCE-FA01-40CE-9638-1AF55E788ED6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarberShop.Domain", "src\BarberShop.Domain\BarberShop.Domain.csproj", "{6EBE6D96-F9AF-4607-9146-C569B135C1AE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarberShop.Exception", "src\BarberShop.Exception\BarberShop.Exception.csproj", "{B86A7A93-09BC-4141-AD79-CC0F80D6DB26}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarberShop.Infrastructure", "src\BarberShop.Infrastructure\BarberShop.Infrastructure.csproj", "{F7677133-CDA7-4428-8C55-D325BB85AA5A}"
+EndProject
 Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{93DFF966-5442-416A-A52F-E440D11C2D57}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93DFF966-5442-416A-A52F-E440D11C2D57}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93DFF966-5442-416A-A52F-E440D11C2D57}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{93DFF966-5442-416A-A52F-E440D11C2D57}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B187671-3FD7-4AF3-852F-71461278D89A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B187671-3FD7-4AF3-852F-71461278D89A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B187671-3FD7-4AF3-852F-71461278D89A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B187671-3FD7-4AF3-852F-71461278D89A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5EEEABCE-FA01-40CE-9638-1AF55E788ED6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EEEABCE-FA01-40CE-9638-1AF55E788ED6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EEEABCE-FA01-40CE-9638-1AF55E788ED6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EEEABCE-FA01-40CE-9638-1AF55E788ED6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EBE6D96-F9AF-4607-9146-C569B135C1AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EBE6D96-F9AF-4607-9146-C569B135C1AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EBE6D96-F9AF-4607-9146-C569B135C1AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EBE6D96-F9AF-4607-9146-C569B135C1AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B86A7A93-09BC-4141-AD79-CC0F80D6DB26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B86A7A93-09BC-4141-AD79-CC0F80D6DB26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B86A7A93-09BC-4141-AD79-CC0F80D6DB26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B86A7A93-09BC-4141-AD79-CC0F80D6DB26}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7677133-CDA7-4428-8C55-D325BB85AA5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7677133-CDA7-4428-8C55-D325BB85AA5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7677133-CDA7-4428-8C55-D325BB85AA5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7677133-CDA7-4428-8C55-D325BB85AA5A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{93DFF966-5442-416A-A52F-E440D11C2D57} = {B0DC98D5-0A54-498A-9671-48F656419E26}
+		{6B187671-3FD7-4AF3-852F-71461278D89A} = {B0DC98D5-0A54-498A-9671-48F656419E26}
+		{5EEEABCE-FA01-40CE-9638-1AF55E788ED6} = {B0DC98D5-0A54-498A-9671-48F656419E26}
+		{6EBE6D96-F9AF-4607-9146-C569B135C1AE} = {B0DC98D5-0A54-498A-9671-48F656419E26}
+		{B86A7A93-09BC-4141-AD79-CC0F80D6DB26} = {B0DC98D5-0A54-498A-9671-48F656419E26}
+		{F7677133-CDA7-4428-8C55-D325BB85AA5A} = {B0DC98D5-0A54-498A-9671-48F656419E26}
 	EndGlobalSection
 EndGlobal

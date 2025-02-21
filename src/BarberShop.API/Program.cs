@@ -1,6 +1,7 @@
 using BarberShop.API.Filters;
 using BarberShop.Application;
 using BarberShop.Infrastructure;
+using BarberShop.Infrastructure.Migrations;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,4 +32,13 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+await MigrateDatabaseAsync();
+
 app.Run();
+
+async Task MigrateDatabaseAsync()
+{
+    await using var scope = app.Services.CreateAsyncScope();
+
+    await DatabaseMigration.MigrateDatabaseAsync(scope.ServiceProvider);
+}

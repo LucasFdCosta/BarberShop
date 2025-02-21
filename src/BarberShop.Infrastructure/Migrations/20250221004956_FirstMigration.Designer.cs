@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BarberShop.Infrastructure.Migrations
 {
     [DbContext(typeof(BarberShopDbContext))]
-    [Migration("20250220013630_FirstMigration")]
+    [Migration("20250221004956_FirstMigration")]
     partial class FirstMigration
     {
         /// <inheritdoc />
@@ -25,7 +25,7 @@ namespace BarberShop.Infrastructure.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("BarberShop.Domain.Entities.Service", b =>
+            modelBuilder.Entity("BarberShop.Domain.Entities.ServiceRequest", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,7 +51,7 @@ namespace BarberShop.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Services");
+                    b.ToTable("service_request", (string)null);
                 });
 #pragma warning restore 612, 618
         }

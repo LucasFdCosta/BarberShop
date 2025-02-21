@@ -2,7 +2,7 @@
 
 namespace BarberShop.Domain.Entities;
 
-public class Service
+public class ServiceRequest
 {
     public long Id { get; set; }
     public string Title { get; set; } = string.Empty;

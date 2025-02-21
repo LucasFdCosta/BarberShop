@@ -3,7 +3,7 @@ using BarberShop.Communication.Responses;
 
 namespace BarberShop.Application.UseCases.Service;
 
-public interface IRegisterServiceUseCase
+public interface IRegisterServiceRequestUseCase
 {
-    ResponseRegisteredServiceJson Execute(RequestServiceJson request);
+    ResponseRegisteredServiceRequestJson Execute(RequestServiceRequestJson request);
 }

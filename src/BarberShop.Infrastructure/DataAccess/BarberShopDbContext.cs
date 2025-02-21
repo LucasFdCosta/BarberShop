@@ -10,5 +10,12 @@ public class BarberShopDbContext : DbContext
         
     }
 
-    public DbSet<Service> Services { get; set; }
+    public DbSet<ServiceRequest> ServiceRequests { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<ServiceRequest>().ToTable("service_request");
+    }
 }

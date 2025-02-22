@@ -1,4 +1,5 @@
 using BarberShop.API.Filters;
+using BarberShop.API.Middlewares;
 using BarberShop.Application;
 using BarberShop.Infrastructure;
 using BarberShop.Infrastructure.Migrations;
@@ -25,6 +26,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseMiddleware<CultureMiddleware>();
 
 app.UseHttpsRedirection();
 

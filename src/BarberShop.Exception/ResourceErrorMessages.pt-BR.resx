@@ -117,7 +117,19 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="INVALID_PAYMENT_METHOD" xml:space="preserve">
+    <value>Método de pagamento inválido.</value>
+  </data>
+  <data name="SERVICE_DATE_MUST_NOT_BE_LATER_THAN_TODAY" xml:space="preserve">
+    <value>A data não pode ser posterior à data de hoje.</value>
+  </data>
+  <data name="TITLE_REQUIRED" xml:space="preserve">
+    <value>O 'title' é obrigatório.</value>
+  </data>
   <data name="UNKNOWN_ERROR" xml:space="preserve">
-    <value>Ocorreu um erro desconhecido</value>
+    <value>Ocorreu um erro desconhecido.</value>
+  </data>
+  <data name="PRICE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_ZERO" xml:space="preserve">
+    <value>O preço deve ser igual ou maior que zero.</value>
   </data>
 </root>

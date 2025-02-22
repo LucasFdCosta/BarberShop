@@ -61,6 +61,42 @@ namespace BarberShop.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid payment method..
+        /// </summary>
+        public static string INVALID_PAYMENT_METHOD {
+            get {
+                return ResourceManager.GetString("INVALID_PAYMENT_METHOD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;price&apos; must be greater than or equal to zero..
+        /// </summary>
+        public static string PRICE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_ZERO {
+            get {
+                return ResourceManager.GetString("PRICE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_ZERO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;date&apos; must not be later than today..
+        /// </summary>
+        public static string SERVICE_DATE_MUST_NOT_BE_LATER_THAN_TODAY {
+            get {
+                return ResourceManager.GetString("SERVICE_DATE_MUST_NOT_BE_LATER_THAN_TODAY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;title&apos; is required..
+        /// </summary>
+        public static string TITLE_REQUIRED {
+            get {
+                return ResourceManager.GetString("TITLE_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unknown error..
         /// </summary>
         public static string UNKNOWN_ERROR {

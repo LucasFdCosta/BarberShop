@@ -21,5 +21,6 @@ public class AutoMapping : Profile
     private void EntityToResponse()
     {
         CreateMap<ServiceRequest, ResponseRegisteredServiceRequestJson>();
+        CreateMap<ServiceRequest, ResponseShortServiceRequestJson>();
     }
 }

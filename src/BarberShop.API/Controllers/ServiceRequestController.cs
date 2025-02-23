@@ -1,4 +1,5 @@
-﻿using BarberShop.Application.UseCases.ServiceRequests.Register;
+﻿using BarberShop.Application.UseCases.ServiceRequests.GetAll;
+using BarberShop.Application.UseCases.ServiceRequests.Register;
 using BarberShop.Communication.Requests;
 using BarberShop.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -18,5 +19,17 @@ public class ServiceRequestController : ControllerBase
         var result = await useCase.Execute(request);
 
         return Created(string.Empty, result);
+    }
+    
+    [HttpGet]
+    [ProducesResponseType(typeof(ResponseRegisteredServiceRequestJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> GetAll([FromServices] IGetAllServiceRequestsUseCase useCase)
+    {
+        var result = await useCase.Execute();
+
+        if (result.ServiceRequests.Count == 0) return NoContent();
+
+        return Ok(result);
     }
 }

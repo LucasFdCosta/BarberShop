@@ -1,4 +1,5 @@
 ﻿using BarberShop.Application.Mapping;
+using BarberShop.Application.UseCases.ServiceRequests.GetAll;
 using BarberShop.Application.UseCases.ServiceRequests.Register;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -20,5 +21,6 @@ public static class DependencyInjectionExtension
     private static void AddUseCases(this IServiceCollection services)
     {
         services.AddScoped<IRegisterServiceRequestUseCase, RegisterServiceRequestUseCase>();
+        services.AddScoped<IGetAllServiceRequestsUseCase, GetAllServiceRequestsUseCase>();
     }
 }

@@ -18,4 +18,10 @@
     <ProjectReference Include="..\BarberShop.Exception\BarberShop.Exception.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="UseCases\ServiceRequests\Delete\" />
+    <Folder Include="UseCases\ServiceRequests\GetById\" />
+    <Folder Include="UseCases\ServiceRequests\Update\" />
+  </ItemGroup>
+
 </Project>

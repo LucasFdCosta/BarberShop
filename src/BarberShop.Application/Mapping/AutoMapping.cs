@@ -1,4 +1,7 @@
 ﻿using AutoMapper;
+using BarberShop.Communication.Requests;
+using BarberShop.Communication.Responses;
+using BarberShop.Domain.Entities;
 
 namespace BarberShop.Application.Mapping;
 
@@ -6,16 +9,17 @@ public class AutoMapping : Profile
 {
     public AutoMapping()
     {
-        
+        RequestToEntity();
+        EntityToResponse();
     }
 
     private void RequestToEntity()
     {
-
+        CreateMap<RequestServiceRequestJson, ServiceRequest>();
     }
 
     private void EntityToResponse()
     {
-
+        CreateMap<ServiceRequest, ResponseRegisteredServiceRequestJson>();
     }
 }

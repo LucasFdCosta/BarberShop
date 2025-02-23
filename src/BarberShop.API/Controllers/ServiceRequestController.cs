@@ -1,4 +1,5 @@
 ﻿using BarberShop.Application.UseCases.ServiceRequests.GetAll;
+using BarberShop.Application.UseCases.ServiceRequests.GetById;
 using BarberShop.Application.UseCases.ServiceRequests.Register;
 using BarberShop.Communication.Requests;
 using BarberShop.Communication.Responses;
@@ -29,6 +30,17 @@ public class ServiceRequestController : ControllerBase
         var result = await useCase.Execute();
 
         if (result.ServiceRequests.Count == 0) return NoContent();
+
+        return Ok(result);
+    }
+    
+    [HttpGet]
+    [Route("{id}")]
+    [ProducesResponseType(typeof(ResponseRegisteredServiceRequestJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetAll([FromServices] IGetServiceRequestByIdUseCase useCase, [FromRoute] long id)
+    {
+        var result = await useCase.Execute(id);
 
         return Ok(result);
     }

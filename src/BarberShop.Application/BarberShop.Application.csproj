@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <Folder Include="UseCases\ServiceRequests\Delete\" />
-    <Folder Include="UseCases\ServiceRequests\GetById\" />
     <Folder Include="UseCases\ServiceRequests\Update\" />
   </ItemGroup>
 

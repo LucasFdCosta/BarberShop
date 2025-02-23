@@ -88,6 +88,15 @@ namespace BarberShop.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Service request not found.
+        /// </summary>
+        public static string SERVICE_REQUEST_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("SERVICE_REQUEST_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The &apos;title&apos; is required..
         /// </summary>
         public static string TITLE_REQUIRED {

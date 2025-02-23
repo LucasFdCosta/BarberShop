@@ -132,4 +132,7 @@
   <data name="PRICE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_ZERO" xml:space="preserve">
     <value>O preço deve ser igual ou maior que zero.</value>
   </data>
+  <data name="SERVICE_REQUEST_NOT_FOUND" xml:space="preserve">
+    <value>Serviço não encontrado</value>
+  </data>
 </root>

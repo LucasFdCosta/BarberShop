@@ -1,5 +1,5 @@
 ﻿using BarberShop.Application.Mapping;
-using BarberShop.Application.UseCases.Service;
+using BarberShop.Application.UseCases.ServiceRequests.Register;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BarberShop.Application;

@@ -4,18 +4,22 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BarberShop.Infrastructure.DataAccess.Repositories;
 
-internal class UserRepository : IUserReadOnlyRepository
+internal class UserRepository : IUserReadOnlyRepository, IUserWriteOnlyRepository
 {
     private readonly BarberShopDbContext _dbContext;
 
     public UserRepository(BarberShopDbContext dbContext) => _dbContext = dbContext;
 
-    public async Task<bool> IsEmailAlreadyInUse(string email)
-    {
-        return await _dbContext.Users.AnyAsync(u => u.Email.Equals(email));
-    }
+    public async Task<bool> IsEmailAlreadyInUse(string email) => await _dbContext.Users.AnyAsync(u => u.Email.Equals(email));
+
+    public async Task Add(User user) => await _dbContext.Users.AddAsync(user);
 
     public async Task<User?> GetUserByEmail(string email)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Delete(User user)
     {
         throw new NotImplementedException();
     }

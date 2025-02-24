@@ -1,4 +1,5 @@
-﻿using BarberShop.Application.UseCases.ServiceRequests.GetAll;
+﻿using BarberShop.Application.UseCases.ServiceRequests.Delete;
+using BarberShop.Application.UseCases.ServiceRequests.GetAll;
 using BarberShop.Application.UseCases.ServiceRequests.GetById;
 using BarberShop.Application.UseCases.ServiceRequests.Register;
 using BarberShop.Application.UseCases.ServiceRequests.Update;
@@ -54,6 +55,17 @@ public class ServiceRequestController : ControllerBase
     public async Task<IActionResult> Update([FromServices] IUpdateServiceRequestUseCase useCase, [FromRoute] long id, RequestServiceRequestJson request)
     {
         await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+    
+    [HttpDelete]
+    [Route("{id}")]
+    [ProducesResponseType(typeof(ResponseRegisteredServiceRequestJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update([FromServices] IDeleteServiceRequestUseCase useCase, [FromRoute] long id)
+    {
+        await useCase.Execute(id);
 
         return NoContent();
     }

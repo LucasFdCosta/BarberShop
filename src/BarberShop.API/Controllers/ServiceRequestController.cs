@@ -1,6 +1,7 @@
 ﻿using BarberShop.Application.UseCases.ServiceRequests.GetAll;
 using BarberShop.Application.UseCases.ServiceRequests.GetById;
 using BarberShop.Application.UseCases.ServiceRequests.Register;
+using BarberShop.Application.UseCases.ServiceRequests.Update;
 using BarberShop.Communication.Requests;
 using BarberShop.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -43,5 +44,17 @@ public class ServiceRequestController : ControllerBase
         var result = await useCase.Execute(id);
 
         return Ok(result);
+    }
+    
+    [HttpPut]
+    [Route("{id}")]
+    [ProducesResponseType(typeof(ResponseRegisteredServiceRequestJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update([FromServices] IUpdateServiceRequestUseCase useCase, [FromRoute] long id, RequestServiceRequestJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
     }
 }

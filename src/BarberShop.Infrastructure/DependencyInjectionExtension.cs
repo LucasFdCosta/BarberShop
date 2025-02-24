@@ -1,5 +1,7 @@
 ﻿using BarberShop.Domain.Repositories;
 using BarberShop.Domain.Repositories.ServiceRequests;
+using BarberShop.Domain.Repositories.Users;
+using BarberShop.Domain.Security.Cryptography;
 using BarberShop.Infrastructure.DataAccess;
 using BarberShop.Infrastructure.DataAccess.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +16,8 @@ public static class DependencyInjectionExtension
     {
         AddDbContext(services, configuration);
         AddRepositories(services);
+
+        services.AddScoped<IPasswordEncrypter, Security.Cryptography.BCrypt>();
     }
 
     private static void AddRepositories(IServiceCollection services)
@@ -22,6 +26,8 @@ public static class DependencyInjectionExtension
         services.AddScoped<IServiceRequestReadOnlyRepository, ServiceRequestRepository>();
         services.AddScoped<IServiceRequestWriteOnlyRepository, ServiceRequestRepository>();
         services.AddScoped<IServiceRequestUpdateOnlyRepository, ServiceRequestRepository>();
+        
+        services.AddScoped<IUserReadOnlyRepository, UserRepository>();
     }
 
     private static void AddDbContext(IServiceCollection services, IConfiguration configuration)

@@ -135,4 +135,22 @@
   <data name="SERVICE_REQUEST_NOT_FOUND" xml:space="preserve">
     <value>Serviço não encontrado</value>
   </data>
+  <data name="INVALID_PASSWORD" xml:space="preserve">
+    <value>Sua senha deve ter no mínimo 8 caracteres, pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial (!, _, @, -, .).</value>
+  </data>
+  <data name="INVALID_LOGIN_CREDENTIALS" xml:space="preserve">
+    <value>E-mail e/ou senha inválidos.</value>
+  </data>
+  <data name="NAME_REQUIRED" xml:space="preserve">
+    <value>O 'name' é obrigatório</value>
+  </data>
+  <data name="EMAIL_REQUIRED" xml:space="preserve">
+    <value>O 'Email' é obrigatório.</value>
+  </data>
+  <data name="INVALID_EMAIL" xml:space="preserve">
+    <value>O e-mail preenchido não é um endereço de email válido</value>
+  </data>
+  <data name="EMAIL_ALREADY_REGISTERED" xml:space="preserve">
+    <value>Esse e-mail já está em uso</value>
+  </data>
 </root>

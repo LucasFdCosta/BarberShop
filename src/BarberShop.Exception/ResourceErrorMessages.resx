@@ -135,4 +135,22 @@
   <data name="SERVICE_REQUEST_NOT_FOUND" xml:space="preserve">
     <value>Service request not found</value>
   </data>
+  <data name="INVALID_PASSWORD" xml:space="preserve">
+    <value>Your password must have at least 8 characters, at least one capital letter, one lowercase letter, a number and an special character (!, _, @, -, .).</value>
+  </data>
+  <data name="INVALID_LOGIN_CREDENTIALS" xml:space="preserve">
+    <value>Invalid email and/or password.</value>
+  </data>
+  <data name="NAME_REQUIRED" xml:space="preserve">
+    <value>'Name' is required.</value>
+  </data>
+  <data name="EMAIL_REQUIRED" xml:space="preserve">
+    <value>'Email' is required.</value>
+  </data>
+  <data name="INVALID_EMAIL" xml:space="preserve">
+    <value>The provided email is not a valid email address.</value>
+  </data>
+  <data name="EMAIL_ALREADY_REGISTERED" xml:space="preserve">
+    <value>The provided email is already in use</value>
+  </data>
 </root>

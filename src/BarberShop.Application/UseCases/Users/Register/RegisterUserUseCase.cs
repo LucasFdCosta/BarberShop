@@ -5,6 +5,7 @@ using BarberShop.Domain.Entities;
 using BarberShop.Domain.Repositories;
 using BarberShop.Domain.Repositories.Users;
 using BarberShop.Domain.Security.Cryptography;
+using BarberShop.Domain.Security.Tokens;
 using BarberShop.Exception;
 using BarberShop.Exception.BaseExceptions;
 using FluentValidation.Results;
@@ -18,14 +19,16 @@ public class RegisterUserUseCase : IRegisterUserUseCase
     private readonly IUserReadOnlyRepository _userReadOnlyRepo;
     private readonly IUserWriteOnlyRepository _userWriteOnlyRepo;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IAccessTokenGenerator _accessTokenGenerator;
 
-    public RegisterUserUseCase(IMapper mapper, IPasswordEncrypter passwordEncrypter, IUserReadOnlyRepository repo, IUserWriteOnlyRepository userWriteOnlyRepo, IUnitOfWork unitOfWork)
+    public RegisterUserUseCase(IMapper mapper, IPasswordEncrypter passwordEncrypter, IUserReadOnlyRepository repo, IUserWriteOnlyRepository userWriteOnlyRepo, IUnitOfWork unitOfWork, IAccessTokenGenerator accessTokenGenerator)
     {
         _mapper = mapper;
         _passwordEncrypter = passwordEncrypter;
         _userReadOnlyRepo = repo;
         _userWriteOnlyRepo = userWriteOnlyRepo;
         _unitOfWork = unitOfWork;
+        _accessTokenGenerator = accessTokenGenerator;
     }
 
     public async Task<ResponseRegisteredUserJson> Execute(RequestRegisterUserJson request)
@@ -43,7 +46,7 @@ public class RegisterUserUseCase : IRegisterUserUseCase
         return new ResponseRegisteredUserJson
         {
             Name = user.Name,
-            Token = "TODO"
+            Token = _accessTokenGenerator.GenerateToken(user)
         };
     }
 

@@ -2,8 +2,10 @@
 using BarberShop.Domain.Repositories.ServiceRequests;
 using BarberShop.Domain.Repositories.Users;
 using BarberShop.Domain.Security.Cryptography;
+using BarberShop.Domain.Security.Tokens;
 using BarberShop.Infrastructure.DataAccess;
 using BarberShop.Infrastructure.DataAccess.Repositories;
+using BarberShop.Infrastructure.Security.Tokens;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,10 +16,20 @@ public static class DependencyInjectionExtension
 {
     public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        AddDbContext(services, configuration);
+        services.AddScoped<IPasswordEncrypter, Security.Cryptography.BCrypt>();
+
+        AddToken(services, configuration);
         AddRepositories(services);
 
-        services.AddScoped<IPasswordEncrypter, Security.Cryptography.BCrypt>();
+        AddDbContext(services, configuration);
+    }
+
+    private static void AddToken(IServiceCollection services, IConfiguration configuration)
+    {
+        var tokenValidityInMinutes = configuration.GetValue<uint>("Settings:Jwt:TokenValidityInMinutes");
+        var signingKey = configuration.GetValue<string>("Settings:Jwt:SigningKey");
+
+        services.AddScoped<IAccessTokenGenerator>(config => new JwtTokenGenerator(tokenValidityInMinutes, signingKey!));
     }
 
     private static void AddRepositories(IServiceCollection services)

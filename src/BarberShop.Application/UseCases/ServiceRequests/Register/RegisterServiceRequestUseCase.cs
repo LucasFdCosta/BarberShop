@@ -26,6 +26,7 @@ public class RegisterServiceRequestUseCase : IRegisterServiceRequestUseCase
         Validate(request);
 
         var serviceRequest = _mapper.Map<ServiceRequest>(request);
+        serviceRequest.UserId = 1;
 
         await _repo.Add(serviceRequest);
 

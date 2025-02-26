@@ -5,12 +5,14 @@ using BarberShop.Application.UseCases.ServiceRequests.Register;
 using BarberShop.Application.UseCases.ServiceRequests.Update;
 using BarberShop.Communication.Requests;
 using BarberShop.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BarberShop.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class ServiceRequestController : ControllerBase
 {
     [HttpPost]
@@ -63,7 +65,7 @@ public class ServiceRequestController : ControllerBase
     [Route("{id}")]
     [ProducesResponseType(typeof(ResponseRegisteredServiceRequestJson), StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> Update([FromServices] IDeleteServiceRequestUseCase useCase, [FromRoute] long id)
+    public async Task<IActionResult> Delete([FromServices] IDeleteServiceRequestUseCase useCase, [FromRoute] long id)
     {
         await useCase.Execute(id);
 

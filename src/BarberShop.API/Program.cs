@@ -1,6 +1,8 @@
 using BarberShop.API.Filters;
 using BarberShop.API.Middlewares;
+using BarberShop.API.Token;
 using BarberShop.Application;
+using BarberShop.Domain.Security.Tokens;
 using BarberShop.Infrastructure;
 using BarberShop.Infrastructure.Migrations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -51,6 +53,10 @@ builder.Services.AddMvc(options => options.Filters.Add(typeof(ExceptionFilter)))
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
+
+builder.Services.AddScoped<ITokenProvider, HttpContextToken>();
+
+builder.Services.AddHttpContextAccessor();
 
 var signingKey = builder.Configuration.GetValue<string>("Settings:Jwt:SigningKey");
 

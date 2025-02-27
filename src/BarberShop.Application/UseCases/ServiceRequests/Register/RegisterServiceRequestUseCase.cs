@@ -4,6 +4,7 @@ using BarberShop.Communication.Responses;
 using BarberShop.Domain.Entities;
 using BarberShop.Domain.Repositories;
 using BarberShop.Domain.Repositories.ServiceRequests;
+using BarberShop.Domain.Services;
 using BarberShop.Exception.BaseExceptions;
 
 namespace BarberShop.Application.UseCases.ServiceRequests.Register;
@@ -13,20 +14,24 @@ public class RegisterServiceRequestUseCase : IRegisterServiceRequestUseCase
     private readonly IServiceRequestWriteOnlyRepository _repo;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly ILoggedUser _loggedUser;
 
-    public RegisterServiceRequestUseCase(IServiceRequestWriteOnlyRepository repo, IUnitOfWork unitOfWork, IMapper mapper)
+    public RegisterServiceRequestUseCase(IServiceRequestWriteOnlyRepository repo, IUnitOfWork unitOfWork, IMapper mapper, ILoggedUser loggedUser)
     {
         _repo = repo;
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _loggedUser = loggedUser;
     }
 
     public async Task<ResponseRegisteredServiceRequestJson> Execute(RequestServiceRequestJson request)
     {
         Validate(request);
 
+        var loggedUser = await _loggedUser.GetUser();
+
         var serviceRequest = _mapper.Map<ServiceRequest>(request);
-        serviceRequest.UserId = 1;
+        serviceRequest.UserId = loggedUser.Id;
 
         await _repo.Add(serviceRequest);
 

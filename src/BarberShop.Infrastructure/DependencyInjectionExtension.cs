@@ -3,9 +3,11 @@ using BarberShop.Domain.Repositories.ServiceRequests;
 using BarberShop.Domain.Repositories.Users;
 using BarberShop.Domain.Security.Cryptography;
 using BarberShop.Domain.Security.Tokens;
+using BarberShop.Domain.Services;
 using BarberShop.Infrastructure.DataAccess;
 using BarberShop.Infrastructure.DataAccess.Repositories;
 using BarberShop.Infrastructure.Security.Tokens;
+using BarberShop.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +19,7 @@ public static class DependencyInjectionExtension
     public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddScoped<IPasswordEncrypter, Security.Cryptography.BCrypt>();
+        services.AddScoped<ILoggedUser, LoggedUser>();
 
         AddToken(services, configuration);
         AddRepositories(services);

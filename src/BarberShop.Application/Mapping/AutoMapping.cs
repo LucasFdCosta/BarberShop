@@ -26,5 +26,7 @@ public class AutoMapping : Profile
         CreateMap<ServiceRequest, ResponseRegisteredServiceRequestJson>();
         CreateMap<ServiceRequest, ResponseShortServiceRequestJson>();
         CreateMap<ServiceRequest, ResponseServiceRequestJson>();
+
+        CreateMap<User, ResponseUserJson>();
     }
 }

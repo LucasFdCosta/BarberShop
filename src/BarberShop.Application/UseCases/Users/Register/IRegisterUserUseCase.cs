@@ -5,5 +5,5 @@ namespace BarberShop.Application.UseCases.Users.Register;
 
 public interface IRegisterUserUseCase
 {
-    Task<ResponseUserJson> Execute(RequestRegisterUserJson request);
+    Task<ResponseUserAuthJson> Execute(RequestRegisterUserJson request);
 }

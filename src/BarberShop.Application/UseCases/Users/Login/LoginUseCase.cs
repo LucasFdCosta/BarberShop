@@ -20,7 +20,7 @@ public class LoginUseCase : ILoginUseCase
         _accessTokenGenerator = accessTokenGenerator;
     }
 
-    public async Task<ResponseUserJson> Execute(RequestLoginJson request)
+    public async Task<ResponseUserAuthJson> Execute(RequestLoginJson request)
     {
         var user = await _userReadOnlyRepository.GetUserByEmail(request.Email) ?? throw new InvalidLoginException();
 
@@ -28,7 +28,7 @@ public class LoginUseCase : ILoginUseCase
 
         if (!validPassword) throw new InvalidLoginException();
 
-        return new ResponseUserJson
+        return new ResponseUserAuthJson
         {
             Name = user.Name,
             Token = _accessTokenGenerator.GenerateToken(user)

@@ -31,7 +31,7 @@ public class RegisterUserUseCase : IRegisterUserUseCase
         _accessTokenGenerator = accessTokenGenerator;
     }
 
-    public async Task<ResponseUserJson> Execute(RequestRegisterUserJson request)
+    public async Task<ResponseUserAuthJson> Execute(RequestRegisterUserJson request)
     {
         await Validate(request);
 
@@ -43,7 +43,7 @@ public class RegisterUserUseCase : IRegisterUserUseCase
 
         await _unitOfWork.Commit();
 
-        return new ResponseUserJson
+        return new ResponseUserAuthJson
         {
             Name = user.Name,
             Token = _accessTokenGenerator.GenerateToken(user)

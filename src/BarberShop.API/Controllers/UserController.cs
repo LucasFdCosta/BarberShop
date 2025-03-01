@@ -1,8 +1,10 @@
 ﻿using BarberShop.Application.UseCases.Users.GetAll;
 using BarberShop.Application.UseCases.Users.Login;
 using BarberShop.Application.UseCases.Users.Register;
+using BarberShop.Application.UseCases.Users.Update;
 using BarberShop.Communication.Requests;
 using BarberShop.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BarberShop.API.Controllers;
@@ -33,11 +35,23 @@ public class UserController : ControllerBase
     }
     
     [HttpGet]
+    [Authorize]
     [ProducesResponseType(typeof(ResponseUserAuthJson), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetUserProfile([FromServices] IGetUserUseCase useCase)
     {
         var response = await useCase.Execute();
 
         return Ok(response);
+    }
+    
+    [HttpPut]
+    [Authorize]
+    [ProducesResponseType(typeof(ResponseUserAuthJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseUserAuthJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> UpdateUserProfile([FromServices] IUpdateUserUseCase useCase, RequestUpdateUserJson request)
+    {
+        await useCase.Execute(request);
+
+        return NoContent();
     }
 }

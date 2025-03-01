@@ -7,6 +7,7 @@ using BarberShop.Application.UseCases.ServiceRequests.Update;
 using BarberShop.Application.UseCases.Users.GetAll;
 using BarberShop.Application.UseCases.Users.Login;
 using BarberShop.Application.UseCases.Users.Register;
+using BarberShop.Application.UseCases.Users.Update;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BarberShop.Application;
@@ -35,5 +36,6 @@ public static class DependencyInjectionExtension
         services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
         services.AddScoped<ILoginUseCase, LoginUseCase>();
         services.AddScoped<IGetUserUseCase, IGetUserUseCase>();
+        services.AddScoped<IUpdateUserUseCase, UpdateUserUseCase>();
     }
 }

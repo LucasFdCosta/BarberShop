@@ -51,7 +51,7 @@ public class ServiceRequestController : ControllerBase
     
     [HttpPut]
     [Route("{id}")]
-    [ProducesResponseType(typeof(ResponseRegisteredServiceRequestJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Update([FromServices] IUpdateServiceRequestUseCase useCase, [FromRoute] long id, RequestServiceRequestJson request)
@@ -63,7 +63,7 @@ public class ServiceRequestController : ControllerBase
     
     [HttpDelete]
     [Route("{id}")]
-    [ProducesResponseType(typeof(ResponseRegisteredServiceRequestJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete([FromServices] IDeleteServiceRequestUseCase useCase, [FromRoute] long id)
     {

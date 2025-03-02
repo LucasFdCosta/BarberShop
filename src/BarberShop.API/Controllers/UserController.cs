@@ -1,4 +1,5 @@
-﻿using BarberShop.Application.UseCases.Users.GetAll;
+﻿using BarberShop.Application.UseCases.Users.ChangePassword;
+using BarberShop.Application.UseCases.Users.GetAll;
 using BarberShop.Application.UseCases.Users.Login;
 using BarberShop.Application.UseCases.Users.Register;
 using BarberShop.Application.UseCases.Users.Update;
@@ -46,9 +47,21 @@ public class UserController : ControllerBase
     
     [HttpPut]
     [Authorize]
-    [ProducesResponseType(typeof(ResponseUserAuthJson), StatusCodes.Status204NoContent)]
-    [ProducesResponseType(typeof(ResponseUserAuthJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> UpdateUserProfile([FromServices] IUpdateUserUseCase useCase, RequestUpdateUserJson request)
+    {
+        await useCase.Execute(request);
+
+        return NoContent();
+    }
+    
+    [HttpPut]
+    [Route("change-password")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ChangePassword([FromServices] IChangePasswordUseCase useCase, RequestChangePasswordJson request)
     {
         await useCase.Execute(request);
 

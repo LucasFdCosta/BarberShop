@@ -153,4 +153,7 @@
   <data name="EMAIL_ALREADY_REGISTERED" xml:space="preserve">
     <value>Esse e-mail já está em uso</value>
   </data>
+  <data name="WRONG_PASSWORD" xml:space="preserve">
+    <value>Senha incorreta.</value>
+  </data>
 </root>

@@ -167,5 +167,14 @@ namespace BarberShop.Exception {
                 return ResourceManager.GetString("UNKNOWN_ERROR", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The password is incorrect..
+        /// </summary>
+        public static string WRONG_PASSWORD {
+            get {
+                return ResourceManager.GetString("WRONG_PASSWORD", resourceCulture);
+            }
+        }
     }
 }

@@ -19,9 +19,11 @@ internal class UserRepository : IUserReadOnlyRepository, IUserWriteOnlyRepositor
         return await _dbContext.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Email.Equals(email));
     }
 
-    public Task Delete(User user)
+    public async Task Delete(User user)
     {
-        throw new NotImplementedException();
+        var currentUser = await _dbContext.Users.FindAsync(user.Id);
+
+        _dbContext.Users.Remove(currentUser!);
     }
 
     public async Task<User> GetById(long id)

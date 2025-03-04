@@ -1,4 +1,5 @@
 ﻿using BarberShop.Application.UseCases.Users.ChangePassword;
+using BarberShop.Application.UseCases.Users.Delete;
 using BarberShop.Application.UseCases.Users.GetAll;
 using BarberShop.Application.UseCases.Users.Login;
 using BarberShop.Application.UseCases.Users.Register;
@@ -64,6 +65,16 @@ public class UserController : ControllerBase
     public async Task<IActionResult> ChangePassword([FromServices] IChangePasswordUseCase useCase, RequestChangePasswordJson request)
     {
         await useCase.Execute(request);
+
+        return NoContent();
+    }
+    
+    [HttpDelete]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> DeleteUserPRofile([FromServices] IDeleteUserUseCase useCase)
+    {
+        await useCase.Execute();
 
         return NoContent();
     }

@@ -73,10 +73,11 @@ namespace UseCases.Tests.Users.Login
                 Email = "test@example.com"
             };
 
-            _userReadOnlyRepoMock.Setup(r => r.GetUserByEmail(request.Email)).ThrowsAsync(new InvalidLoginException());
+            _userReadOnlyRepoMock.Setup(r => r.GetUserByEmail(It.IsAny<string>())).ReturnsAsync((User?)null);
 
             // Act
-            var exception = await Should.ThrowAsync<InvalidLoginException>(async () => await _useCase.Execute(request));
+            var exception = await Should.ThrowAsync<InvalidLoginException>(async () => 
+                await _useCase.Execute(request));
 
             // Assert
             exception.GetErrors()

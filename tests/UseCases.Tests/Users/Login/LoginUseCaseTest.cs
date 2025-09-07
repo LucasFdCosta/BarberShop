@@ -87,5 +87,37 @@ namespace UseCases.Tests.Users.Login
             _passwordEncrypterMock.Verify(p => p.Verify(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
             _accessTokenGeneratorMock.Verify(a => a.GenerateToken(It.IsAny<User>()), Times.Never);
         }
+
+        [Fact]
+        public async Task Error_Wrong_Password()
+        {
+            // Arrange
+            var request = new RequestLoginJson
+            {
+                Email = "test@example.com",
+                Password = "!Aa123456"
+            };
+
+            var user = new User
+            {
+                Name = "Test User",
+                Email = request.Email,
+                Password = "encryptedPassword"
+            };
+
+            _userReadOnlyRepoMock.Setup(r => r.GetUserByEmail(request.Email)).ReturnsAsync(user);
+
+            // Act
+            var exception = await Should.ThrowAsync<InvalidLoginException>(async () => 
+                await _useCase.Execute(request));
+
+            // Assert
+            exception.GetErrors()
+                .ShouldHaveSingleItem()
+                .ShouldBe(ResourceErrorMessages.INVALID_LOGIN_CREDENTIALS);
+            _userReadOnlyRepoMock.Verify(r => r.GetUserByEmail(request.Email), Times.Once);
+            _passwordEncrypterMock.Verify(p => p.Verify(It.IsAny<string>(), It.IsAny<string>()), Times.Once);
+            _accessTokenGeneratorMock.Verify(a => a.GenerateToken(It.IsAny<User>()), Times.Never);
+        }
     }
 }

@@ -113,6 +113,102 @@ namespace UseCases.Tests.Users.Register
             _accessTokenGeneratorMock.Verify(a => a.GenerateToken(It.IsAny<User>()), Times.Never);
         }
 
+        [Theory]
+        [InlineData("")]
+        [InlineData("   ")]
+        [InlineData(null)]
+        public async Task Error_Empty_Email(string email)
+        {
+            // Arrange
+            var request = new RequestRegisterUserJson
+            {
+                Name = "Test user",
+                Email = email,
+                Password = "!Aa123456"
+            };
+
+            _userReadOnlyRepoMock.Setup(r => r.IsEmailAlreadyInUse(request.Email)).ReturnsAsync(false);
+
+            // Act
+            var exception = await Should.ThrowAsync<ErrorOnValidationException>(async () => await _useCase.Execute(request));
+
+            // Assert
+            exception.GetErrors()
+                .ShouldHaveSingleItem()
+                .ShouldBe(ResourceErrorMessages.EMAIL_REQUIRED);
+            _userReadOnlyRepoMock.Verify(r => r.IsEmailAlreadyInUse(It.IsAny<string>()), Times.Once);
+            _mapperMock.Verify(m => m.Map<User>(It.IsAny<RequestRegisterUserJson>()), Times.Never);
+            _passwordEncrypterMock.Verify(p => p.Encrypt(It.IsAny<string>()), Times.Never);
+            _userWriteOnlyRepoMock.Verify(r => r.Add(It.IsAny<User>()), Times.Never);
+            _unitOfWorkMock.Verify(u => u.Commit(), Times.Never);
+            _accessTokenGeneratorMock.Verify(a => a.GenerateToken(It.IsAny<User>()), Times.Never);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("   ")]
+        [InlineData(null)]
+        [InlineData("123")]
+        [InlineData("123456789")]
+        [InlineData("12345678a")]
+        [InlineData("1234567Aa")]
+        [InlineData("Aabcdefgh")]
+        [InlineData("Aabcdefg1")]
+        public async Task Error_Invalid_Password(string password)
+        {
+            // Arrange
+            var request = new RequestRegisterUserJson
+            {
+                Name = "Test user",
+                Email = "test@example.com",
+                Password = password
+            };
+
+            _userReadOnlyRepoMock.Setup(r => r.IsEmailAlreadyInUse(request.Email)).ReturnsAsync(false);
+
+            // Act
+            var exception = await Should.ThrowAsync<ErrorOnValidationException>(async () => await _useCase.Execute(request));
+
+            // Assert
+            exception.GetErrors()
+                .ShouldHaveSingleItem()
+                .ShouldBe(ResourceErrorMessages.INVALID_PASSWORD);
+            _userReadOnlyRepoMock.Verify(r => r.IsEmailAlreadyInUse(It.IsAny<string>()), Times.Once);
+            _mapperMock.Verify(m => m.Map<User>(It.IsAny<RequestRegisterUserJson>()), Times.Never);
+            _passwordEncrypterMock.Verify(p => p.Encrypt(It.IsAny<string>()), Times.Never);
+            _userWriteOnlyRepoMock.Verify(r => r.Add(It.IsAny<User>()), Times.Never);
+            _unitOfWorkMock.Verify(u => u.Commit(), Times.Never);
+            _accessTokenGeneratorMock.Verify(a => a.GenerateToken(It.IsAny<User>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Error_Invalid_Email()
+        {
+            // Arrange
+            var request = new RequestRegisterUserJson
+            {
+                Name = "Test user",
+                Email = "test",
+                Password = "!Aa123456"
+            };
+
+            _userReadOnlyRepoMock.Setup(r => r.IsEmailAlreadyInUse(request.Email)).ReturnsAsync(false);
+
+            // Act
+            var exception = await Should.ThrowAsync<ErrorOnValidationException>(async () => await _useCase.Execute(request));
+
+            // Assert
+            exception.GetErrors()
+                .ShouldHaveSingleItem()
+                .ShouldBe(ResourceErrorMessages.INVALID_EMAIL);
+            _userReadOnlyRepoMock.Verify(r => r.IsEmailAlreadyInUse(It.IsAny<string>()), Times.Once);
+            _mapperMock.Verify(m => m.Map<User>(It.IsAny<RequestRegisterUserJson>()), Times.Never);
+            _passwordEncrypterMock.Verify(p => p.Encrypt(It.IsAny<string>()), Times.Never);
+            _userWriteOnlyRepoMock.Verify(r => r.Add(It.IsAny<User>()), Times.Never);
+            _unitOfWorkMock.Verify(u => u.Commit(), Times.Never);
+            _accessTokenGeneratorMock.Verify(a => a.GenerateToken(It.IsAny<User>()), Times.Never);
+        }
+
         [Fact]
         public async Task Error_Already_Registered_Email()
         {

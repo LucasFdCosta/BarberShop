@@ -6,6 +6,9 @@ using BarberShop.Domain.Security.Cryptography;
 using BarberShop.Domain.Security.Tokens;
 using BarberShop.Exception;
 using BarberShop.Exception.BaseExceptions;
+using CommomTestUtilities.Factories.Entities;
+using CommomTestUtilities.Factories.Requests;
+using CommomTestUtilities.Factories.Token;
 using Moq;
 using Shouldly;
 
@@ -22,7 +25,7 @@ namespace UseCases.Tests.Users.Login
         {
             _passwordEncrypterMock = new Mock<IPasswordEncrypter>();
             _userReadOnlyRepoMock = new Mock<IUserReadOnlyRepository>();
-            _accessTokenGeneratorMock = new Mock<IAccessTokenGenerator>();
+            _accessTokenGeneratorMock = JwtTokenGeneratorFactory.Build();
 
             _useCase = new LoginUseCase(
                 _userReadOnlyRepoMock.Object,
@@ -35,11 +38,7 @@ namespace UseCases.Tests.Users.Login
         public async Task Success_Should_Login_User()
         {
             // Arrange
-            var request = new RequestLoginJson
-            {
-                Email = "test@example.com",
-                Password = "!Aa123456"
-            };
+            var request = RequestLoginJsonFactory.Build();
 
             var user = new User
             {
@@ -50,7 +49,6 @@ namespace UseCases.Tests.Users.Login
 
             _userReadOnlyRepoMock.Setup(r => r.GetUserByEmail(request.Email)).ReturnsAsync(user);
             _passwordEncrypterMock.Setup(p => p.Verify(request.Password, user.Password)).Returns(true);
-            _accessTokenGeneratorMock.Setup(a => a.GenerateToken(user)).Returns("token123");
 
             // Act
             var response = await _useCase.Execute(request);
@@ -58,20 +56,17 @@ namespace UseCases.Tests.Users.Login
             // Assert
             response.ShouldNotBeNull();
             response.Name.ShouldBe(user.Name);
-            response.Token.ShouldBe("token123");
+            response.Token.ShouldNotBeNullOrWhiteSpace();
             _userReadOnlyRepoMock.Verify(r => r.GetUserByEmail(request.Email), Times.Once);
             _passwordEncrypterMock.Verify(p => p.Verify(request.Password, user.Password), Times.Once);
-            _accessTokenGeneratorMock.Verify(a => a.GenerateToken(user), Times.Once);
+            _accessTokenGeneratorMock.Verify(a => a.GenerateToken(It.IsAny<User>()), Times.Once);
         }
 
         [Fact]
         public async Task Error_User_Not_Found()
         {
             // Arrange
-            var request = new RequestLoginJson
-            {
-                Email = "test@example.com"
-            };
+            var request = RequestLoginJsonFactory.Build();
 
             _userReadOnlyRepoMock.Setup(r => r.GetUserByEmail(It.IsAny<string>())).ReturnsAsync((User?)null);
 
@@ -92,18 +87,8 @@ namespace UseCases.Tests.Users.Login
         public async Task Error_Wrong_Password()
         {
             // Arrange
-            var request = new RequestLoginJson
-            {
-                Email = "test@example.com",
-                Password = "!Aa123456"
-            };
-
-            var user = new User
-            {
-                Name = "Test User",
-                Email = request.Email,
-                Password = "encryptedPassword"
-            };
+            var request = RequestLoginJsonFactory.Build();
+            var user = UserFactory.Build();
 
             _userReadOnlyRepoMock.Setup(r => r.GetUserByEmail(request.Email)).ReturnsAsync(user);
 

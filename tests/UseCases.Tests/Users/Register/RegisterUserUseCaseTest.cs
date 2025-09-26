@@ -26,10 +26,10 @@ namespace UseCases.Tests.Users.Register
         public RegisterUserUseCaseTest()
         {
             var mapper = MapperFactory.Build();
-            _passwordEncrypterMock = new Mock<IPasswordEncrypter>();
-            _userReadOnlyRepoMock = new Mock<IUserReadOnlyRepository>();
-            _userWriteOnlyRepoMock = new Mock<IUserWriteOnlyRepository>();
-            _unitOfWorkMock = new Mock<IUnitOfWork>();
+            _passwordEncrypterMock = new Mock<IPasswordEncrypter>(MockBehavior.Strict);
+            _userReadOnlyRepoMock = new Mock<IUserReadOnlyRepository>(MockBehavior.Strict);
+            _userWriteOnlyRepoMock = new Mock<IUserWriteOnlyRepository>(MockBehavior.Strict);
+            _unitOfWorkMock = new Mock<IUnitOfWork>(MockBehavior.Strict);
             _accessTokenGeneratorMock = JwtTokenGeneratorFactory.Build();
 
             _useCase = new RegisterUserUseCase(

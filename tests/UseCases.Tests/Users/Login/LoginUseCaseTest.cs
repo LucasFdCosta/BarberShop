@@ -23,8 +23,8 @@ namespace UseCases.Tests.Users.Login
 
         public LoginUseCaseTest()
         {
-            _passwordEncrypterMock = new Mock<IPasswordEncrypter>();
-            _userReadOnlyRepoMock = new Mock<IUserReadOnlyRepository>();
+            _passwordEncrypterMock = new Mock<IPasswordEncrypter>(MockBehavior.Strict);
+            _userReadOnlyRepoMock = new Mock<IUserReadOnlyRepository>(MockBehavior.Strict);
             _accessTokenGeneratorMock = JwtTokenGeneratorFactory.Build();
 
             _useCase = new LoginUseCase(
@@ -91,6 +91,7 @@ namespace UseCases.Tests.Users.Login
             var user = UserFactory.Build();
 
             _userReadOnlyRepoMock.Setup(r => r.GetUserByEmail(request.Email)).ReturnsAsync(user);
+            _passwordEncrypterMock.Setup(p => p.Verify(request.Password, It.IsAny<string>())).Returns(false);
 
             // Act
             var exception = await Should.ThrowAsync<InvalidLoginException>(async () => 

@@ -1,18 +1,10 @@
-version: '3.8'
-
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: mysql_barbershop_db_container
-    environment:
-      MYSQL_ROOT_PASSWORD: admin
-      MYSQL_DATABASE: barbershop
-      MYSQL_USER: docker
-      MYSQL_PASSWORD: docker
+  barbershop.api:
+    image: ${DOCKER_REGISTRY-}barbershopapi
+    container_name: barbershop.api
+    build:
+      context: .
+      dockerfile: src/BarberShop.API/Dockerfile
     ports:
-      - "3306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-
-volumes:
-  mysql_data:
+     - "8080:8080"
+     - "8081:8081"

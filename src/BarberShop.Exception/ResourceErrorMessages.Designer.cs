@@ -61,6 +61,24 @@ namespace BarberShop.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The &apos;barberName&apos; must be between 2 and 80 characters..
+        /// </summary>
+        public static string BARBER_NAME_MUST_BE_BETWEEN_2_AND_80_CHARACTERS {
+            get {
+                return ResourceManager.GetString("BARBER_NAME_MUST_BE_BETWEEN_2_AND_80_CHARACTERS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;barberName&apos; is required..
+        /// </summary>
+        public static string BARBER_NAME_REQUIRED {
+            get {
+                return ResourceManager.GetString("BARBER_NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The &apos;date&apos; must not be later than today..
         /// </summary>
         public static string BILLING_MUST_NOT_BE_LATER_THAN_TODAY {
@@ -75,6 +93,24 @@ namespace BarberShop.Exception {
         public static string BILLING_NOT_FOUND {
             get {
                 return ResourceManager.GetString("BILLING_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;customerName&apos; must have between 2 and 120 characters..
+        /// </summary>
+        public static string CUSTOMER_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS {
+            get {
+                return ResourceManager.GetString("CUSTOMER_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;customerName&apos; is required..
+        /// </summary>
+        public static string CUSTOMER_NAME_REQUIRED {
+            get {
+                return ResourceManager.GetString("CUSTOMER_NAME_REQUIRED", resourceCulture);
             }
         }
         
@@ -133,11 +169,29 @@ namespace BarberShop.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid billing status..
+        /// </summary>
+        public static string INVALID_STATUS {
+            get {
+                return ResourceManager.GetString("INVALID_STATUS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to &apos;Name&apos; is required..
         /// </summary>
         public static string NAME_REQUIRED {
             get {
                 return ResourceManager.GetString("NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;notes&apos; must contain no more than 500 characters..
+        /// </summary>
+        public static string NOTES_MUST_CONTAIN_NO_MORE_THAN_500_CHARACTERS {
+            get {
+                return ResourceManager.GetString("NOTES_MUST_CONTAIN_NO_MORE_THAN_500_CHARACTERS", resourceCulture);
             }
         }
         
@@ -151,11 +205,20 @@ namespace BarberShop.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The &apos;title&apos; is required..
+        ///   Looks up a localized string similar to The &apos;serviceName&apos; must have between 2 and 120 characters..
         /// </summary>
-        public static string TITLE_REQUIRED {
+        public static string SERVICE_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS {
             get {
-                return ResourceManager.GetString("TITLE_REQUIRED", resourceCulture);
+                return ResourceManager.GetString("SERVICE_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;serviceName&apos; is required..
+        /// </summary>
+        public static string SERVICE_NAME_REQUIRED {
+            get {
+                return ResourceManager.GetString("SERVICE_NAME_REQUIRED", resourceCulture);
             }
         }
         

@@ -14,22 +14,22 @@ public class BillingValidator : AbstractValidator<RequestBillingJson>
             .WithMessage(ResourceErrorMessages.BILLING_MUST_NOT_BE_LATER_THAN_TODAY);
 
         RuleFor(b => b.BarberName)
-            .NotEmpty().WithMessage("The 'barberName' is required.")
-            .Length(2, 80).WithMessage("The 'barberName' must be between 2 and 80 characters.");
+            .NotEmpty().WithMessage(ResourceErrorMessages.BARBER_NAME_REQUIRED)
+            .Length(2, 80).WithMessage(ResourceErrorMessages.BARBER_NAME_MUST_BE_BETWEEN_2_AND_80_CHARACTERS);
 
         RuleFor(b => b.CustomerName)
-            .NotEmpty().WithMessage("The 'customerName' is required.")
-            .Length(2, 120).WithMessage("The 'customerName' must be between 2 and 120 characters.");
+            .NotEmpty().WithMessage(ResourceErrorMessages.CUSTOMER_NAME_REQUIRED)
+            .Length(2, 120).WithMessage(ResourceErrorMessages.CUSTOMER_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS);
 
         RuleFor(b => b.ServiceName)
-            .NotEmpty().WithMessage("The 'serviceName' is required.")
-            .Length(2, 120).WithMessage("The 'serviceName' must be between 2 and 120 characters.");
+            .NotEmpty().WithMessage(ResourceErrorMessages.SERVICE_NAME_REQUIRED)
+            .Length(2, 120).WithMessage(ResourceErrorMessages.SERVICE_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS);
 
         RuleFor(b => b.PaymentMethod)
             .IsInEnum().WithMessage(ResourceErrorMessages.INVALID_PAYMENT_METHOD);
 
         RuleFor(b => b.Status)
-            .IsInEnum().WithMessage("Invalid billing status.");
+            .IsInEnum().WithMessage(ResourceErrorMessages.INVALID_STATUS);
 
         RuleFor(b => b.Price)
             .GreaterThanOrEqualTo(0)
@@ -39,6 +39,6 @@ public class BillingValidator : AbstractValidator<RequestBillingJson>
         RuleFor(b => b.Notes)
             .MaximumLength(500)
             .When(b => b.Notes is not null)
-            .WithMessage("The 'notes' must be at most 500 characters.");
+            .WithMessage(ResourceErrorMessages.NOTES_MUST_CONTAIN_NO_MORE_THAN_500_CHARACTERS);
     }
 }

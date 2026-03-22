@@ -43,8 +43,7 @@ public class UpdateBillingUseCase : IUpdateBillingUseCase
 
     private static void Validate(RequestBillingJson request)
     {
-        var validator = new BillingValidator();
-        var result = validator.Validate(request);
+        var result = new BillingValidator().Validate(request);
 
         if (!result.IsValid)
         {

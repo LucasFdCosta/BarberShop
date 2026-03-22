@@ -123,9 +123,6 @@
   <data name="BILLING_MUST_NOT_BE_LATER_THAN_TODAY" xml:space="preserve">
     <value>The 'date' must not be later than today.</value>
   </data>
-  <data name="TITLE_REQUIRED" xml:space="preserve">
-    <value>The 'title' is required.</value>
-  </data>
   <data name="UNKNOWN_ERROR" xml:space="preserve">
     <value>Unknown error.</value>
   </data>
@@ -155,5 +152,29 @@
   </data>
   <data name="WRONG_PASSWORD" xml:space="preserve">
     <value>The password is incorrect.</value>
+  </data>
+  <data name="BARBER_NAME_REQUIRED" xml:space="preserve">
+    <value>The 'barberName' is required.</value>
+  </data>
+  <data name="BARBER_NAME_MUST_BE_BETWEEN_2_AND_80_CHARACTERS" xml:space="preserve">
+    <value>The 'barberName' must be between 2 and 80 characters.</value>
+  </data>
+  <data name="CUSTOMER_NAME_REQUIRED" xml:space="preserve">
+    <value>The 'customerName' is required.</value>
+  </data>
+  <data name="CUSTOMER_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS" xml:space="preserve">
+    <value>The 'customerName' must have between 2 and 120 characters.</value>
+  </data>
+  <data name="SERVICE_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS" xml:space="preserve">
+    <value>The 'serviceName' must have between 2 and 120 characters.</value>
+  </data>
+  <data name="SERVICE_NAME_REQUIRED" xml:space="preserve">
+    <value>The 'serviceName' is required.</value>
+  </data>
+  <data name="INVALID_STATUS" xml:space="preserve">
+    <value>Invalid billing status.</value>
+  </data>
+  <data name="NOTES_MUST_CONTAIN_NO_MORE_THAN_500_CHARACTERS" xml:space="preserve">
+    <value>The 'notes' must contain no more than 500 characters.</value>
   </data>
 </root>

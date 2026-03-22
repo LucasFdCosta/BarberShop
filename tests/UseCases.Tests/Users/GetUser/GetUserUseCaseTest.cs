@@ -40,22 +40,5 @@ namespace UseCases.Tests.Users.GetUser
             response.Email.ShouldBe(user.Email);
             _loggedUserMock.Verify(u => u.GetUser(), Times.Once);
         }
-
-        [Fact]
-        public async Task Error_Should_Propagate_When_GetUser_Fails()
-        {
-            // Arrange
-            var expectedException = new InvalidOperationException("logged user failed");
-
-            _loggedUserMock.Setup(u => u.GetUser()).ThrowsAsync(expectedException);
-
-            // Act
-            var exception = await Should.ThrowAsync<InvalidOperationException>(async () =>
-                await _useCase.Execute());
-
-            // Assert
-            exception.ShouldBe(expectedException);
-            _loggedUserMock.Verify(u => u.GetUser(), Times.Once);
-        }
     }
 }

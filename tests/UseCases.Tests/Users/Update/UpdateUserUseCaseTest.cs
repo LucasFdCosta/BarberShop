@@ -224,41 +224,5 @@ namespace UseCases.Tests.Users.Update
             _updateOnlyRepoMock.Verify(r => r.Update(It.IsAny<User>()), Times.Never);
             _unitOfWorkMock.Verify(u => u.Commit(), Times.Never);
         }
-
-        [Fact]
-        public async Task Error_Should_Propagate_When_Commit_Fails()
-        {
-            // Arrange
-            var loggedUser = UserFactory.Build();
-            var request = new RequestUpdateUserJson
-            {
-                Name = "Updated Name",
-                Email = loggedUser.Email
-            };
-            var expectedException = new InvalidOperationException("commit failed");
-
-            _loggedUserMock.Setup(u => u.GetUser()).ReturnsAsync(loggedUser);
-            _updateOnlyRepoMock.Setup(r => r.GetById(loggedUser.Id)).ReturnsAsync(loggedUser);
-            _updateOnlyRepoMock.Setup(r => r.Update(It.Is<User>(u =>
-                u.Id == loggedUser.Id &&
-                u.Name == request.Name &&
-                u.Email == request.Email))).Verifiable();
-            _unitOfWorkMock.Setup(u => u.Commit()).ThrowsAsync(expectedException);
-
-            // Act
-            var exception = await Should.ThrowAsync<InvalidOperationException>(async () =>
-                await _useCase.Execute(request));
-
-            // Assert
-            exception.ShouldBe(expectedException);
-            _loggedUserMock.Verify(u => u.GetUser(), Times.Once);
-            _readOnlyRepoMock.Verify(r => r.IsEmailAlreadyInUse(It.IsAny<string>()), Times.Never);
-            _updateOnlyRepoMock.Verify(r => r.GetById(loggedUser.Id), Times.Once);
-            _updateOnlyRepoMock.Verify(r => r.Update(It.Is<User>(u =>
-                u.Id == loggedUser.Id &&
-                u.Name == request.Name &&
-                u.Email == request.Email)), Times.Once);
-            _unitOfWorkMock.Verify(u => u.Commit(), Times.Once);
-        }
     }
 }

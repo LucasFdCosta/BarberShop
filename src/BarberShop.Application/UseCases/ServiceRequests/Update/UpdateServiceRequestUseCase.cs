@@ -2,6 +2,7 @@
 using BarberShop.Communication.Requests;
 using BarberShop.Domain.Repositories;
 using BarberShop.Domain.Repositories.ServiceRequests;
+using BarberShop.Domain.Services;
 using BarberShop.Exception;
 using BarberShop.Exception.BaseExceptions;
 
@@ -12,21 +13,26 @@ public class UpdateServiceRequestUseCase : IUpdateServiceRequestUseCase
     private readonly IServiceRequestUpdateOnlyRepository _repo;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly ILoggedUser _loggedUser;
 
-    public UpdateServiceRequestUseCase(IServiceRequestUpdateOnlyRepository repo, IUnitOfWork unitOfWork, IMapper mapper)
+    public UpdateServiceRequestUseCase(IServiceRequestUpdateOnlyRepository repo, IUnitOfWork unitOfWork, IMapper mapper, ILoggedUser loggedUser)
     {
         _repo = repo;
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _loggedUser = loggedUser;
     }
 
     public async Task Execute(long id, RequestServiceRequestJson request)
     {
         Validate(id, request);
 
+        var loggedUser = await _loggedUser.GetUser();
+        
         var serviceRequest = await _repo.GetById(id);
 
-        if (serviceRequest is null) throw new NotFoundException(ResourceErrorMessages.SERVICE_REQUEST_NOT_FOUND);
+        if (serviceRequest is null || serviceRequest.UserId != loggedUser.Id)
+            throw new NotFoundException(ResourceErrorMessages.SERVICE_REQUEST_NOT_FOUND);
 
         _mapper.Map(request, serviceRequest);
 

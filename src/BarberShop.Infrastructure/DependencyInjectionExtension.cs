@@ -1,5 +1,5 @@
-﻿using BarberShop.Domain.Repositories;
-using BarberShop.Domain.Repositories.ServiceRequests;
+using BarberShop.Domain.Repositories;
+using BarberShop.Domain.Repositories.Billings;
 using BarberShop.Domain.Repositories.Users;
 using BarberShop.Domain.Security.Cryptography;
 using BarberShop.Domain.Security.Tokens;
@@ -38,10 +38,10 @@ public static class DependencyInjectionExtension
     private static void AddRepositories(IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-        services.AddScoped<IServiceRequestReadOnlyRepository, ServiceRequestRepository>();
-        services.AddScoped<IServiceRequestWriteOnlyRepository, ServiceRequestRepository>();
-        services.AddScoped<IServiceRequestUpdateOnlyRepository, ServiceRequestRepository>();
-        
+        services.AddScoped<IBillingReadOnlyRepository, BillingRepository>();
+        services.AddScoped<IBillingWriteOnlyRepository, BillingRepository>();
+        services.AddScoped<IBillingUpdateOnlyRepository, BillingRepository>();
+
         services.AddScoped<IUserReadOnlyRepository, UserRepository>();
         services.AddScoped<IUserWriteOnlyRepository, UserRepository>();
         services.AddScoped<IUserUpdateOnlyRepository, UserRepository>();

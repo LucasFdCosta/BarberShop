@@ -1,9 +1,9 @@
-﻿using BarberShop.Application.Mapping;
-using BarberShop.Application.UseCases.ServiceRequests.Delete;
-using BarberShop.Application.UseCases.ServiceRequests.GetAll;
-using BarberShop.Application.UseCases.ServiceRequests.GetById;
-using BarberShop.Application.UseCases.ServiceRequests.Register;
-using BarberShop.Application.UseCases.ServiceRequests.Update;
+using BarberShop.Application.Mapping;
+using BarberShop.Application.UseCases.Billings.Delete;
+using BarberShop.Application.UseCases.Billings.GetAll;
+using BarberShop.Application.UseCases.Billings.GetById;
+using BarberShop.Application.UseCases.Billings.Register;
+using BarberShop.Application.UseCases.Billings.Update;
 using BarberShop.Application.UseCases.Users.ChangePassword;
 using BarberShop.Application.UseCases.Users.Delete;
 using BarberShop.Application.UseCases.Users.GetAll;
@@ -29,11 +29,11 @@ public static class DependencyInjectionExtension
 
     private static void AddUseCases(this IServiceCollection services)
     {
-        services.AddScoped<IRegisterServiceRequestUseCase, RegisterServiceRequestUseCase>();
-        services.AddScoped<IGetAllServiceRequestsUseCase, GetAllServiceRequestsUseCase>();
-        services.AddScoped<IGetServiceRequestByIdUseCase, GetServiceRequestByIdUseCase>();
-        services.AddScoped<IUpdateServiceRequestUseCase, UpdateServiceRequestUseCase>();
-        services.AddScoped<IDeleteServiceRequestUseCase, DeleteServiceRequestUseCase>();
+        services.AddScoped<IRegisterBillingUseCase, RegisterBillingUseCase>();
+        services.AddScoped<IGetAllBillingsUseCase, GetAllBillingsUseCase>();
+        services.AddScoped<IGetBillingByIdUseCase, GetBillingByIdUseCase>();
+        services.AddScoped<IUpdateBillingUseCase, UpdateBillingUseCase>();
+        services.AddScoped<IDeleteBillingUseCase, DeleteBillingUseCase>();
 
         services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
         services.AddScoped<ILoginUseCase, LoginUseCase>();

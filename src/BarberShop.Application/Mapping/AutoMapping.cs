@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+using AutoMapper;
+using BarberShop.Communication.Enums;
 using BarberShop.Communication.Requests;
 using BarberShop.Communication.Responses;
 using BarberShop.Domain.Entities;
@@ -15,7 +16,7 @@ public class AutoMapping : Profile
 
     private void RequestToEntity()
     {
-        CreateMap<RequestServiceRequestJson, ServiceRequest>();
+        CreateMap<RequestBillingJson, Billing>();
 
         CreateMap<RequestRegisterUserJson, User>()
             .ForMember(dest => dest.Password, config => config.Ignore());
@@ -23,9 +24,9 @@ public class AutoMapping : Profile
 
     private void EntityToResponse()
     {
-        CreateMap<ServiceRequest, ResponseRegisteredServiceRequestJson>();
-        CreateMap<ServiceRequest, ResponseShortServiceRequestJson>();
-        CreateMap<ServiceRequest, ResponseServiceRequestJson>();
+        CreateMap<Billing, ResponseRegisteredBillingJson>();
+        CreateMap<Billing, ResponseShortBillingJson>();
+        CreateMap<Billing, ResponseBillingJson>();
 
         CreateMap<User, ResponseUserJson>();
     }

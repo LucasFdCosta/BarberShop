@@ -19,7 +19,7 @@ namespace BarberShop.Exception {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class ResourceErrorMessages {
@@ -57,6 +57,24 @@ namespace BarberShop.Exception {
             }
             set {
                 resourceCulture = value;
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;date&apos; must not be later than today..
+        /// </summary>
+        public static string BILLING_MUST_NOT_BE_LATER_THAN_TODAY {
+            get {
+                return ResourceManager.GetString("BILLING_MUST_NOT_BE_LATER_THAN_TODAY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Billing not found..
+        /// </summary>
+        public static string BILLING_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("BILLING_NOT_FOUND", resourceCulture);
             }
         }
         
@@ -129,24 +147,6 @@ namespace BarberShop.Exception {
         public static string PRICE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_ZERO {
             get {
                 return ResourceManager.GetString("PRICE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_ZERO", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The &apos;date&apos; must not be later than today..
-        /// </summary>
-        public static string SERVICE_DATE_MUST_NOT_BE_LATER_THAN_TODAY {
-            get {
-                return ResourceManager.GetString("SERVICE_DATE_MUST_NOT_BE_LATER_THAN_TODAY", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Service request not found.
-        /// </summary>
-        public static string SERVICE_REQUEST_NOT_FOUND {
-            get {
-                return ResourceManager.GetString("SERVICE_REQUEST_NOT_FOUND", resourceCulture);
             }
         }
         

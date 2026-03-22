@@ -97,6 +97,15 @@ namespace BarberShop.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The &apos;price&apos; must be zero when the billing status is canceled..
+        /// </summary>
+        public static string CANCELED_BILLING_PRICE_MUST_BE_ZERO {
+            get {
+                return ResourceManager.GetString("CANCELED_BILLING_PRICE_MUST_BE_ZERO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The &apos;customerName&apos; must have between 2 and 120 characters..
         /// </summary>
         public static string CUSTOMER_NAME_MUST_HAVE_BETWEEN_2_AND_120_CHARACTERS {

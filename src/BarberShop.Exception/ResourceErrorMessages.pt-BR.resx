@@ -132,6 +132,9 @@
   <data name="BILLING_NOT_FOUND" xml:space="preserve">
     <value>Cobrança não encontrada.</value>
   </data>
+  <data name="CANCELED_BILLING_PRICE_MUST_BE_ZERO" xml:space="preserve">
+    <value>O preço deve ser zero quando o status da cobrança for cancelado.</value>
+  </data>
   <data name="INVALID_PASSWORD" xml:space="preserve">
     <value>Sua senha deve ter no mínimo 8 caracteres, pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial (!, _, @, -, .).</value>
   </data>

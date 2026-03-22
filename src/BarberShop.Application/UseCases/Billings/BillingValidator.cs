@@ -32,6 +32,11 @@ public class BillingValidator : AbstractValidator<RequestBillingJson>
             .IsInEnum().WithMessage(ResourceErrorMessages.INVALID_STATUS);
 
         RuleFor(b => b.Price)
+            .Equal(0)
+            .When(b => b.Status == BillingStatus.Canceled)
+            .WithMessage(ResourceErrorMessages.CANCELED_BILLING_PRICE_MUST_BE_ZERO);
+
+        RuleFor(b => b.Price)
             .GreaterThanOrEqualTo(0)
             .When(b => b.Status != BillingStatus.Canceled)
             .WithMessage(ResourceErrorMessages.PRICE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_ZERO);

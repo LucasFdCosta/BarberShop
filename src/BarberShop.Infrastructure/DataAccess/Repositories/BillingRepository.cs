@@ -42,4 +42,18 @@ internal class BillingRepository : IBillingReadOnlyRepository, IBillingWriteOnly
         if (billing is not null)
             _dbContext.Billings.Remove(billing);
     }
+
+    public async Task<List<Billing>> FilterByMonth(User user, DateOnly date)
+    {
+        var startDate = new DateOnly(year: date.Year, month: date.Month, day: 1);
+        var daysInMonth = DateTime.DaysInMonth(date.Year, date.Month);
+        var endDate = new DateOnly(year: date.Year, month: date.Month, day: daysInMonth);
+
+        return await _dbContext.Billings
+            .AsNoTracking()
+            .Where(b => b.Date >= startDate && b.Date <= endDate && b.UserId == user.Id)
+            .OrderBy(b => b.Date)
+            .ThenBy(b => b.ServiceName)
+            .ToListAsync();
+    }
 }

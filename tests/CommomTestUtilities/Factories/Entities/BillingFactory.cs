@@ -6,6 +6,23 @@ namespace CommomTestUtilities.Factories.Entities
 {
     public class BillingFactory
     {
+        public static List<Billing> Collection(User user, uint count = 2)
+        {
+            var list = new List<Billing>();
+
+            if (count == 0) count = 1;
+
+            for (var i = 0; i < count; i++)
+            {
+                var billing = Build(user.Id);
+                billing.Id = Guid.NewGuid();
+
+                list.Add(billing);
+            }
+
+            return list;
+        }
+
         public static Billing Build(long userId = 1)
         {
             return new Faker<Billing>()

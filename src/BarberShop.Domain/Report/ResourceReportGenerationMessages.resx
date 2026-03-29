@@ -147,4 +147,13 @@
   <data name="PAYMENT_,METHOD_OTHER" xml:space="preserve">
     <value>Other</value>
   </data>
+  <data name="BILLINGS_FOR" xml:space="preserve">
+    <value>Billings for</value>
+  </data>
+  <data name="BILLINGS_HEADER" xml:space="preserve">
+    <value>{{barberName}}'s Barbershop</value>
+  </data>
+  <data name="WEEKLY_BILLING" xml:space="preserve">
+    <value>Weekly billing</value>
+  </data>
 </root>

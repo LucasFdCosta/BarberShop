@@ -61,6 +61,24 @@ namespace BarberShop.Domain.Report {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Billings for.
+        /// </summary>
+        public static string BILLINGS_FOR {
+            get {
+                return ResourceManager.GetString("BILLINGS_FOR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {{barberName}}&apos;s Barbershop.
+        /// </summary>
+        public static string BILLINGS_HEADER {
+            get {
+                return ResourceManager.GetString("BILLINGS_HEADER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Title.
         /// </summary>
         public static string DATE {
@@ -147,6 +165,15 @@ namespace BarberShop.Domain.Report {
         public static string VALUE {
             get {
                 return ResourceManager.GetString("VALUE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weekly billing.
+        /// </summary>
+        public static string WEEKLY_BILLING {
+            get {
+                return ResourceManager.GetString("WEEKLY_BILLING", resourceCulture);
             }
         }
     }

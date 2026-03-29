@@ -1,6 +1,6 @@
 ﻿namespace BarberShop.Application.UseCases.Billings.Report.Pdf;
 
-interface IGenerateBillingsReportPdfUseCase
+public interface IGenerateBillingsReportPdfUseCase
 {
     Task<byte[]> Execute(DateOnly month);
 }

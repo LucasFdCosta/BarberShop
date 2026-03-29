@@ -28,12 +28,10 @@ public class BillingController : ControllerBase
 
     [HttpGet]
     [ProducesResponseType(typeof(ResponseBillingsJson), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> GetAll([FromServices] IGetAllBillingsUseCase useCase)
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAll([FromServices] IGetAllBillingsUseCase useCase, [FromQuery] RequestFilterBillingsJson request)
     {
-        var result = await useCase.Execute();
-
-        if (result.Billings.Count == 0) return NoContent();
+        var result = await useCase.Execute(request);
 
         return Ok(result);
     }

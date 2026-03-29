@@ -180,4 +180,19 @@
   <data name="NOTES_MUST_CONTAIN_NO_MORE_THAN_500_CHARACTERS" xml:space="preserve">
     <value>O campo 'notes' não pode ter mais do que 500 caracteres.</value>
   </data>
+  <data name="INVALID_BILLINGS_DATE_RANGE" xml:space="preserve">
+    <value>O campo 'startDate' deve ser anterior ou igual ao campo 'endDate'.</value>
+  </data>
+  <data name="INVALID_BILLINGS_PAGE" xml:space="preserve">
+    <value>O campo 'page' deve ser maior ou igual a 1.</value>
+  </data>
+  <data name="INVALID_BILLINGS_PAGE_SIZE" xml:space="preserve">
+    <value>O campo 'pageSize' deve estar entre 1 e 50.</value>
+  </data>
+  <data name="INVALID_BILLINGS_SORT_BY" xml:space="preserve">
+    <value>O campo 'sortBy' é inválido.</value>
+  </data>
+  <data name="INVALID_BILLINGS_SORT_DIRECTION" xml:space="preserve">
+    <value>O campo 'sortDirection' deve ser 'asc' ou 'desc'.</value>
+  </data>
 </root>

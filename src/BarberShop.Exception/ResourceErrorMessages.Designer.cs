@@ -149,6 +149,51 @@ namespace BarberShop.Exception {
                 return ResourceManager.GetString("INVALID_EMAIL", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;startDate&apos; must be earlier than or equal to &apos;endDate&apos;..
+        /// </summary>
+        public static string INVALID_BILLINGS_DATE_RANGE {
+            get {
+                return ResourceManager.GetString("INVALID_BILLINGS_DATE_RANGE", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;page&apos; must be greater than or equal to 1..
+        /// </summary>
+        public static string INVALID_BILLINGS_PAGE {
+            get {
+                return ResourceManager.GetString("INVALID_BILLINGS_PAGE", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;pageSize&apos; must be between 1 and 50..
+        /// </summary>
+        public static string INVALID_BILLINGS_PAGE_SIZE {
+            get {
+                return ResourceManager.GetString("INVALID_BILLINGS_PAGE_SIZE", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;sortDirection&apos; must be &apos;asc&apos; or &apos;desc&apos;..
+        /// </summary>
+        public static string INVALID_BILLINGS_SORT_DIRECTION {
+            get {
+                return ResourceManager.GetString("INVALID_BILLINGS_SORT_DIRECTION", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The &apos;sortBy&apos; field is invalid..
+        /// </summary>
+        public static string INVALID_BILLINGS_SORT_BY {
+            get {
+                return ResourceManager.GetString("INVALID_BILLINGS_SORT_BY", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Invalid email and/or password..

@@ -23,4 +23,10 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BarberShop.API\BarberShop.API.csproj" />
+    <ProjectReference Include="..\..\src\BarberShop.Infrastructure\BarberShop.Infrastructure.csproj" />
+    <ProjectReference Include="..\CommomTestUtilities\CommomTestUtilities.csproj" />
+  </ItemGroup>
+
 </Project>

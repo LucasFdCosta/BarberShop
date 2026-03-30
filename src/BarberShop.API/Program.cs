@@ -76,6 +76,7 @@ builder.Services.AddAuthentication(config =>
 });
 
 var app = builder.Build();
+var disableMigrations = builder.Configuration.GetValue<bool>("Settings:DisableMigrations");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -93,7 +94,10 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-await MigrateDatabaseAsync();
+if (!disableMigrations)
+{
+    await MigrateDatabaseAsync();
+}
 
 app.Run();
 

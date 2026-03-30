@@ -50,8 +50,10 @@ public static class DependencyInjectionExtension
     private static void AddDbContext(IServiceCollection services, IConfiguration configuration)
     {
         var connString = configuration.GetConnectionString("DefaultConnection");
-
-        var serverVersion = ServerVersion.AutoDetect(connString);
+        var configuredServerVersion = configuration.GetConnectionString("ServerVersion");
+        var serverVersion = string.IsNullOrWhiteSpace(configuredServerVersion)
+            ? ServerVersion.AutoDetect(connString)
+            : ServerVersion.Parse(configuredServerVersion);
 
         services.AddDbContext<BarberShopDbContext>(config => config.UseMySql(connString, serverVersion));
     }

@@ -103,3 +103,5 @@ async Task MigrateDatabaseAsync()
 
     await DatabaseMigration.MigrateDatabaseAsync(scope.ServiceProvider);
 }
+
+public partial class Program { }

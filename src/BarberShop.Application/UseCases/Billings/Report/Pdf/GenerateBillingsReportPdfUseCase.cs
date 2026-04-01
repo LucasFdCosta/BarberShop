@@ -8,16 +8,13 @@ using BarberShop.Domain.Services;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
-using PdfSharp.Drawing;
 using PdfSharp.Fonts;
-using System.Globalization;
 using System.Reflection;
 
 namespace BarberShop.Application.UseCases.Billings.Report.Pdf;
 
 public class GenerateBillingsReportPdfUseCase : IGenerateBillingsReportPdfUseCase
 {
-    private const string CURRENCY_SYMBOL = "$";
     private const int BILLING_TABLE_ROW_HEIGHT = 25;
 
     private readonly IBillingReadOnlyRepository _repository;

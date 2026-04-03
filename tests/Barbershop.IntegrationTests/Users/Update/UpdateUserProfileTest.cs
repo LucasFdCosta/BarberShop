@@ -1,6 +1,7 @@
 using BarberShop.Communication.Requests;
 using BarberShop.Domain.Entities;
 using BarberShop.Infrastructure.DataAccess;
+using Barbershop.IntegrationTests.InlineData;
 using Barbershop.IntegrationTests.Infrastructure;
 using Barbershop.IntegrationTests.Infrastructure.Authentication;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +15,7 @@ using System.Text.Json;
 
 namespace Barbershop.IntegrationTests.Users.Update;
 
-public class UpdateUserProfileTest
+public class UpdateUserProfileTest : BarberShopClassFixture
 {
     private const string METHOD = "/api/User";
 
@@ -22,8 +23,8 @@ public class UpdateUserProfileTest
     public async Task Success_Should_Update_User_Profile()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
 
         await using var scope = factory.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<BarberShopDbContext>();
@@ -63,8 +64,8 @@ public class UpdateUserProfileTest
     public async Task Error_Should_Return_Unauthorized_When_Request_Has_No_Token()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         var request = new RequestUpdateUserJson
         {
             Name = "Updated User",
@@ -82,8 +83,8 @@ public class UpdateUserProfileTest
     public async Task Error_Should_Return_Unauthorized_When_Token_Is_Invalid()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "invalid-token");
 
         var request = new RequestUpdateUserJson
@@ -99,12 +100,14 @@ public class UpdateUserProfileTest
         response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
 
-    [Fact]
-    public async Task Error_Should_Return_BadRequest_When_Email_Is_Already_Registered()
+    [Theory]
+    [ClassData(typeof(CultureInlineDataTest))]
+    public async Task Error_Should_Return_BadRequest_When_Email_Is_Already_Registered(string culture)
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
+        ApplyAcceptLanguageHeader(client, culture);
 
         await using var scope = factory.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<BarberShopDbContext>();
@@ -141,22 +144,20 @@ public class UpdateUserProfileTest
         var response = await client.PutAsJsonAsync(METHOD, request);
 
         // Assert
-        var responseJson = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        var errors = responseJson.RootElement.GetProperty("errors")
-            .EnumerateArray()
-            .Select(error => error.GetString())
-            .ToList();
+        var errors = await GetErrorsAsync(response);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
-        errors.ShouldContain("The provided email is already in use");
+        errors.ShouldContain(GetLocalizedMessage("EMAIL_ALREADY_REGISTERED", culture));
     }
 
-    [Fact]
-    public async Task Error_Should_Return_BadRequest_When_Request_Is_Invalid()
+    [Theory]
+    [ClassData(typeof(CultureInlineDataTest))]
+    public async Task Error_Should_Return_BadRequest_When_Request_Is_Invalid(string culture)
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
+        ApplyAcceptLanguageHeader(client, culture);
 
         await using var scope = factory.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<BarberShopDbContext>();
@@ -183,13 +184,9 @@ public class UpdateUserProfileTest
         var response = await client.PutAsJsonAsync(METHOD, request);
 
         // Assert
-        var responseJson = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        var errors = responseJson.RootElement.GetProperty("errors")
-            .EnumerateArray()
-            .Select(error => error.GetString())
-            .ToList();
+        var errors = await GetErrorsAsync(response);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
-        errors.ShouldContain("'Name' is required.");
+        errors.ShouldContain(GetLocalizedMessage("NAME_REQUIRED", culture));
     }
 }

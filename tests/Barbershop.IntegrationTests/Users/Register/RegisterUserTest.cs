@@ -1,4 +1,5 @@
 using BarberShop.Infrastructure.DataAccess;
+using Barbershop.IntegrationTests.InlineData;
 using Barbershop.IntegrationTests.Infrastructure;
 using CommomTestUtilities.Factories.Requests;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ using System.Net.Http.Json;
 
 namespace Barbershop.IntegrationTests.Users.Register;
 
-public class RegisterUserTest
+public class RegisterUserTest : BarberShopClassFixture
 {
     private const string METHOD = "/api/User";
 
@@ -17,8 +18,8 @@ public class RegisterUserTest
     public async Task Success_Should_Register_User()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         var request = RequestRegisterUserJsonFactory.Build();
 
         // Act
@@ -43,13 +44,15 @@ public class RegisterUserTest
         user.UserIdentifier.ShouldNotBe(Guid.Empty);
     }
 
-    [Fact]
-    public async Task Error_Should_Return_BadRequest_When_Email_Is_Already_Registered()
+    [Theory]
+    [ClassData(typeof(CultureInlineDataTest))]
+    public async Task Error_Should_Return_BadRequest_When_Email_Is_Already_Registered(string culture)
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         var request = RequestRegisterUserJsonFactory.Build();
+        ApplyAcceptLanguageHeader(client, culture);
 
         await using var scope = factory.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<BarberShopDbContext>();
@@ -59,23 +62,21 @@ public class RegisterUserTest
         var response = await client.PostAsJsonAsync(METHOD, request);
 
         // Assert
-        var responseJson = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        var errors = responseJson.RootElement.GetProperty("errors")
-            .EnumerateArray()
-            .Select(error => error.GetString())
-            .ToList();
+        var errors = await GetErrorsAsync(response);
 
         response.StatusCode.ShouldBe(System.Net.HttpStatusCode.BadRequest);
-        errors.ShouldContain("The provided email is already in use");
+        errors.ShouldContain(GetLocalizedMessage("EMAIL_ALREADY_REGISTERED", culture));
         dbContext.Users.Count().ShouldBe(1);
     }
 
-    [Fact]
-    public async Task Error_Should_Return_BadRequest_When_Request_Is_Invalid()
+    [Theory]
+    [ClassData(typeof(CultureInlineDataTest))]
+    public async Task Error_Should_Return_BadRequest_When_Request_Is_Invalid(string culture)
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
+        ApplyAcceptLanguageHeader(client, culture);
         var request = RequestRegisterUserJsonFactory.Build();
         request.Email = "invalid-email";
         request.Password = "123";
@@ -84,14 +85,10 @@ public class RegisterUserTest
         var response = await client.PostAsJsonAsync(METHOD, request);
 
         // Assert
-        var responseJson = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        var errors = responseJson.RootElement.GetProperty("errors")
-            .EnumerateArray()
-            .Select(error => error.GetString())
-            .ToList();
+        var errors = await GetErrorsAsync(response);
 
         response.StatusCode.ShouldBe(System.Net.HttpStatusCode.BadRequest);
-        errors.ShouldContain("The provided email is not a valid email address.");
-        errors.ShouldContain("Your password must have at least 8 characters, at least one capital letter, one lowercase letter, a number and an special character (!, _, @, -, .).");
+        errors.ShouldContain(GetLocalizedMessage("INVALID_EMAIL", culture));
+        errors.ShouldContain(GetLocalizedMessage("INVALID_PASSWORD", culture));
     }
 }

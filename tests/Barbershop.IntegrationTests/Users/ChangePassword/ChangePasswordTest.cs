@@ -2,6 +2,7 @@ using BarberShop.Communication.Requests;
 using BarberShop.Domain.Entities;
 using BarberShop.Domain.Security.Cryptography;
 using BarberShop.Infrastructure.DataAccess;
+using Barbershop.IntegrationTests.InlineData;
 using Barbershop.IntegrationTests.Infrastructure;
 using Barbershop.IntegrationTests.Infrastructure.Authentication;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,7 @@ using System.Text.Json;
 
 namespace Barbershop.IntegrationTests.Users.ChangePassword;
 
-public class ChangePasswordTest
+public class ChangePasswordTest : BarberShopClassFixture
 {
     private const string METHOD = "/api/User/change-password";
 
@@ -23,8 +24,8 @@ public class ChangePasswordTest
     public async Task Success_Should_Change_Password()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         const string currentPassword = "!Aa11234";
         const string newPassword = "!Bb11234";
 
@@ -69,8 +70,8 @@ public class ChangePasswordTest
     public async Task Error_Should_Return_Unauthorized_When_Request_Has_No_Token()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         var request = new RequestChangePasswordJson
         {
             Password = "!Aa11234",
@@ -88,8 +89,8 @@ public class ChangePasswordTest
     public async Task Error_Should_Return_Unauthorized_When_Token_Is_Invalid()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "invalid-token");
 
         var request = new RequestChangePasswordJson
@@ -105,12 +106,14 @@ public class ChangePasswordTest
         response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
 
-    [Fact]
-    public async Task Error_Should_Return_BadRequest_When_Current_Password_Is_Wrong()
+    [Theory]
+    [ClassData(typeof(CultureInlineDataTest))]
+    public async Task Error_Should_Return_BadRequest_When_Current_Password_Is_Wrong(string culture)
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
+        ApplyAcceptLanguageHeader(client, culture);
         const string currentPassword = "!Aa11234";
 
         await using var scope = factory.Services.CreateAsyncScope();
@@ -139,22 +142,20 @@ public class ChangePasswordTest
         var response = await client.PutAsJsonAsync(METHOD, request);
 
         // Assert
-        var responseJson = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        var errors = responseJson.RootElement.GetProperty("errors")
-            .EnumerateArray()
-            .Select(error => error.GetString())
-            .ToList();
+        var errors = await GetErrorsAsync(response);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
-        errors.ShouldContain("The password is incorrect.");
+        errors.ShouldContain(GetLocalizedMessage("WRONG_PASSWORD", culture));
     }
 
-    [Fact]
-    public async Task Error_Should_Return_BadRequest_When_New_Password_Is_Invalid()
+    [Theory]
+    [ClassData(typeof(CultureInlineDataTest))]
+    public async Task Error_Should_Return_BadRequest_When_New_Password_Is_Invalid(string culture)
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
+        ApplyAcceptLanguageHeader(client, culture);
         const string currentPassword = "!Aa11234";
 
         await using var scope = factory.Services.CreateAsyncScope();
@@ -183,13 +184,9 @@ public class ChangePasswordTest
         var response = await client.PutAsJsonAsync(METHOD, request);
 
         // Assert
-        var responseJson = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        var errors = responseJson.RootElement.GetProperty("errors")
-            .EnumerateArray()
-            .Select(error => error.GetString())
-            .ToList();
+        var errors = await GetErrorsAsync(response);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
-        errors.ShouldContain("Your password must have at least 8 characters, at least one capital letter, one lowercase letter, a number and an special character (!, _, @, -, .).");
+        errors.ShouldContain(GetLocalizedMessage("INVALID_PASSWORD", culture));
     }
 }

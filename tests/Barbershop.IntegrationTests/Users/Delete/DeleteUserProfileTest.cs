@@ -11,7 +11,7 @@ using System.Net.Http.Headers;
 
 namespace Barbershop.IntegrationTests.Users.Delete;
 
-public class DeleteUserProfileTest
+public class DeleteUserProfileTest : BarberShopClassFixture
 {
     private const string METHOD = "/api/User";
 
@@ -19,8 +19,8 @@ public class DeleteUserProfileTest
     public async Task Success_Should_Delete_User_Profile()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
 
         await using var scope = factory.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<BarberShopDbContext>();
@@ -50,8 +50,8 @@ public class DeleteUserProfileTest
     public async Task Error_Should_Return_Unauthorized_When_Request_Has_No_Token()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
 
         // Act
         var response = await client.DeleteAsync(METHOD);
@@ -64,8 +64,8 @@ public class DeleteUserProfileTest
     public async Task Error_Should_Return_Unauthorized_When_Token_Is_Invalid()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "invalid-token");
 
         // Act

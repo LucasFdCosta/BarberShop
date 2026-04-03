@@ -2,6 +2,7 @@ using BarberShop.Communication.Requests;
 using BarberShop.Domain.Entities;
 using BarberShop.Domain.Security.Cryptography;
 using BarberShop.Infrastructure.DataAccess;
+using Barbershop.IntegrationTests.InlineData;
 using Barbershop.IntegrationTests.Infrastructure;
 using CommomTestUtilities.Factories.Requests;
 using Microsoft.EntityFrameworkCore;
@@ -13,7 +14,7 @@ using System.Text.Json;
 
 namespace Barbershop.IntegrationTests.Users.Login;
 
-public class LoginUserTest
+public class LoginUserTest : BarberShopClassFixture
 {
     private const string METHOD = "/api/User/Login";
 
@@ -21,8 +22,8 @@ public class LoginUserTest
     public async Task Success_Should_Login_User()
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
         const string password = "!Aa11234";
 
         await using var scope = factory.Services.CreateAsyncScope();
@@ -56,12 +57,14 @@ public class LoginUserTest
         userCount.ShouldBe(1);
     }
 
-    [Fact]
-    public async Task Error_Should_Return_Unauthorized_When_Credentials_Are_Invalid()
+    [Theory]
+    [ClassData(typeof(CultureInlineDataTest))]
+    public async Task Error_Should_Return_Unauthorized_When_Credentials_Are_Invalid(string culture)
     {
         // Arrange
-        await using var factory = TestHostBuilder.CreateFactory();
-        using var client = factory.CreateApiClient();
+        await using var factory = CreateFactory();
+        using var client = CreateApiClient(factory);
+        ApplyAcceptLanguageHeader(client, culture);
         const string password = "!Aa11234";
 
         await using var scope = factory.Services.CreateAsyncScope();
@@ -84,13 +87,9 @@ public class LoginUserTest
         var response = await client.PostAsJsonAsync(METHOD, request);
 
         // Assert
-        var responseJson = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        var errors = responseJson.RootElement.GetProperty("errors")
-            .EnumerateArray()
-            .Select(error => error.GetString())
-            .ToList();
+        var errors = await GetErrorsAsync(response);
 
         response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
-        errors.ShouldContain("Invalid email and/or password.");
+        errors.ShouldContain(GetLocalizedMessage("INVALID_LOGIN_CREDENTIALS", culture));
     }
 }

@@ -1,4 +1,5 @@
 using BarberShop.Exception;
+using BarberShop.Domain.Entities;
 using Microsoft.Net.Http.Headers;
 using System.Globalization;
 using System.Text.Json;
@@ -32,5 +33,11 @@ public abstract class BarberShopClassFixture
         var localizedMessage = ResourceErrorMessages.ResourceManager.GetString(resourceKey, new CultureInfo(culture));
 
         return localizedMessage ?? throw new InvalidOperationException($"Resource key '{resourceKey}' was not found for culture '{culture}'.");
+    }
+
+    protected static Billing PrepareBilling(Billing billing)
+    {
+        billing.User = null!;
+        return billing;
     }
 }

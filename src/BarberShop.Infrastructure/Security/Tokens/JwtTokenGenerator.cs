@@ -1,5 +1,6 @@
-﻿using BarberShop.Domain.Entities;
+using BarberShop.Domain.Entities;
 using BarberShop.Domain.Security.Tokens;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -9,13 +10,11 @@ namespace BarberShop.Infrastructure.Security.Tokens;
 
 internal class JwtTokenGenerator : IAccessTokenGenerator
 {
-    private readonly uint _tokenValidityInMinutes;
-    private readonly string _signingKey;
+    private readonly JwtOptions _jwtOptions;
 
-    public JwtTokenGenerator(uint tokenValidityInMinutes, string signingKey)
+    public JwtTokenGenerator(IOptions<JwtOptions> jwtOptions)
     {
-        _tokenValidityInMinutes = tokenValidityInMinutes;
-        _signingKey = signingKey;
+        _jwtOptions = jwtOptions.Value;
     }
 
     public string GenerateToken(User user)
@@ -29,7 +28,7 @@ internal class JwtTokenGenerator : IAccessTokenGenerator
 
         var tokenDescriptor = new SecurityTokenDescriptor
         {
-            Expires = DateTime.UtcNow.AddMinutes(_tokenValidityInMinutes),
+            Expires = DateTime.UtcNow.AddMinutes(_jwtOptions.TokenValidityInMinutes),
             SigningCredentials = new SigningCredentials(SymmetricSecurityKey(), SecurityAlgorithms.HmacSha256),
             Subject = new ClaimsIdentity(claims)
         };
@@ -43,7 +42,7 @@ internal class JwtTokenGenerator : IAccessTokenGenerator
 
     private SymmetricSecurityKey SymmetricSecurityKey()
     {
-        var key = Encoding.UTF8.GetBytes(_signingKey);
+        var key = Encoding.UTF8.GetBytes(_jwtOptions.SigningKey);
 
         return new SymmetricSecurityKey(key);
     }

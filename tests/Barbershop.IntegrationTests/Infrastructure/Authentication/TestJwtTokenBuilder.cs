@@ -1,4 +1,5 @@
 using BarberShop.Domain.Entities;
+using BarberShop.Infrastructure.Security.Tokens;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -14,8 +15,11 @@ public class TestJwtTokenBuilder
 
     public TestJwtTokenBuilder(IConfiguration configuration)
     {
-        _tokenValidityInMinutes = configuration.GetValue<uint>("Settings:Jwt:TokenValidityInMinutes");
-        _signingKey = configuration.GetValue<string>("Settings:Jwt:SigningKey")!;
+        var jwtOptions = configuration.GetRequiredSection(JwtOptions.SectionName).Get<JwtOptions>()
+            ?? throw new InvalidOperationException("JWT configuration section was not found.");
+
+        _tokenValidityInMinutes = jwtOptions.TokenValidityInMinutes;
+        _signingKey = jwtOptions.SigningKey;
     }
 
     public string GenerateToken(User user)

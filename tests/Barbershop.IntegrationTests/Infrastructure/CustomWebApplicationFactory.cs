@@ -12,10 +12,12 @@ namespace Barbershop.IntegrationTests.Infrastructure;
 public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 {
     private readonly string _databaseName;
+    private readonly Dictionary<string, string?>? _configurationOverrides;
 
-    public CustomWebApplicationFactory(string databaseName)
+    public CustomWebApplicationFactory(string databaseName, Dictionary<string, string?>? configurationOverrides = null)
     {
         _databaseName = databaseName;
+        _configurationOverrides = configurationOverrides;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -25,6 +27,11 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
         builder.ConfigureAppConfiguration((_, config) =>
         {
             config.AddJsonFile("appsettings.Test.json", optional: false, reloadOnChange: false);
+
+            if (_configurationOverrides is not null)
+            {
+                config.AddInMemoryCollection(_configurationOverrides);
+            }
         });
 
         builder.ConfigureServices(services =>

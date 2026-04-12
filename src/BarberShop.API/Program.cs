@@ -5,7 +5,9 @@ using BarberShop.Application;
 using BarberShop.Domain.Security.Tokens;
 using BarberShop.Infrastructure;
 using BarberShop.Infrastructure.Migrations;
+using BarberShop.Infrastructure.Security.Tokens;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -51,6 +53,11 @@ builder.Services.AddSwaggerGen(config =>
 
 builder.Services.AddMvc(options => options.Filters.Add(typeof(ExceptionFilter)));
 
+builder.Services.AddOptions<JwtOptions>()
+    .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 
@@ -58,22 +65,25 @@ builder.Services.AddScoped<ITokenProvider, HttpContextToken>();
 
 builder.Services.AddHttpContextAccessor();
 
-var signingKey = builder.Configuration.GetValue<string>("Settings:Jwt:SigningKey");
-
 builder.Services.AddAuthentication(config =>
 {
     config.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     config.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-}).AddJwtBearer(config =>
-{
-    config.TokenValidationParameters = new TokenValidationParameters
+}).AddJwtBearer();
+
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<IOptions<JwtOptions>>((config, jwtOptionsAccessor) =>
     {
-        ValidateIssuer = false,
-        ValidateAudience = false,
-        ClockSkew = TimeSpan.Zero,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey!))
-    };
-});
+        var jwtOptions = jwtOptionsAccessor.Value;
+
+        config.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ClockSkew = TimeSpan.Zero,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SigningKey))
+        };
+    });
 
 var app = builder.Build();
 var disableMigrations = builder.Configuration.GetValue<bool>("Settings:DisableMigrations");

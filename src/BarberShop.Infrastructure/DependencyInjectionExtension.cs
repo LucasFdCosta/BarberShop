@@ -21,18 +21,15 @@ public static class DependencyInjectionExtension
         services.AddScoped<IPasswordEncrypter, Security.Cryptography.BCrypt>();
         services.AddScoped<ILoggedUser, LoggedUser>();
 
-        AddToken(services, configuration);
+        AddToken(services);
         AddRepositories(services);
 
         AddDbContext(services, configuration);
     }
 
-    private static void AddToken(IServiceCollection services, IConfiguration configuration)
+    private static void AddToken(IServiceCollection services)
     {
-        var tokenValidityInMinutes = configuration.GetValue<uint>("Settings:Jwt:TokenValidityInMinutes");
-        var signingKey = configuration.GetValue<string>("Settings:Jwt:SigningKey");
-
-        services.AddScoped<IAccessTokenGenerator>(config => new JwtTokenGenerator(tokenValidityInMinutes, signingKey!));
+        services.AddScoped<IAccessTokenGenerator, JwtTokenGenerator>();
     }
 
     private static void AddRepositories(IServiceCollection services)

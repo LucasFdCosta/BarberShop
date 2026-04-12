@@ -1,7 +1,7 @@
 services:
   barbershop.api:
     image: ${DOCKER_REGISTRY-}barbershopapi
-    container_name: barbershop.api
+    container_name: barbershop_api
     build:
       context: .
       dockerfile: src/BarberShop.API/Dockerfile
@@ -10,22 +10,21 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__DefaultConnection: Server=mysql;Port=3306;Database=barbershop;User=docker;Password=docker;
-      ConnectionStrings__ServerVersion: 8.0.36-mysql
-      Settings__Jwt__SigningKey: ZGVvanBta_Vy{H.kdGdi|mlod;BzYWk4
-      Settings__Jwt__TokenValidityInMinutes: 1000
+      ConnectionStrings__DefaultConnection: ${CONNECTION_STRING}
+      Settings__Jwt__SigningKey: ${JWT_KEY}
+      Settings__Jwt__TokenValidityInMinutes: 3600
     ports:
       - "8080:8080"
       - "8081:8081"
 
   mysql:
     image: mysql:8.0
-    container_name: barbershop.mysql
+    container_name: barbershop_db
     environment:
-      MYSQL_DATABASE: barbershop
-      MYSQL_USER: docker
-      MYSQL_PASSWORD: docker
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_USER_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     ports:
       - "3306:3306"
     volumes:

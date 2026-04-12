@@ -32,7 +32,7 @@
 
 ## Getting started
 
-To run the application locally, follow the steps below.
+To run the application locally or with Docker, follow the steps below.
 
 ### Requirements
 
@@ -49,44 +49,76 @@ To run the application locally, follow the steps below.
    cd BarberShop
    ```
 
-2. Review and adjust the development settings in `src/BarberShop.API/appsettings.Development.json`.
-
-3. Restore and build the solution:
+2. Restore and build the solution:
 
    ```sh
    dotnet restore BarberShop.sln
    dotnet build BarberShop.sln
    ```
 
-4. Run the API:
+### Running locally
+
+For local execution and debugging, the API reads sensitive configuration from `dotnet user-secrets`.
+
+1. Configure the required secrets for the API project:
+
+   ```sh
+   dotnet user-secrets set --project src/BarberShop.API "ConnectionStrings:DefaultConnection" "Server=localhost;Port=3306;Database=barbershop;User=your-user;Password=your-password;"
+   dotnet user-secrets set --project src/BarberShop.API "Settings:Jwt:SigningKey" "your-development-jwt-signing-key"
+   ```
+
+2. Run the API:
 
    ```sh
    dotnet run --project src/BarberShop.API
    ```
 
-5. Open Swagger in the browser:
+3. Open Swagger in the browser:
 
    ```text
    https://localhost:7177/swagger
    ```
 
-6. Run the automated tests when needed:
+### Running with Docker
+
+For Docker Compose, the API and MySQL containers read configuration from a local `.env` file.
+
+1. Create your environment file from the example:
+
+   ```sh
+   copy .env.example .env
+   ```
+
+   On Linux/macOS, use:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+2. Update `.env` with your values. The compose setup expects:
+
+   - `CONNECTION_STRING`
+   - `JWT_KEY`
+   - `DB_NAME`
+   - `DB_USER`
+   - `DB_USER_PASSWORD`
+   - `DB_ROOT_PASSWORD`
+
+3. Start the containers:
+
+   ```sh
+   docker compose up --build
+   ```
+
+The containerized app exposes ports `8080` and `8081`, and MySQL is exposed on `3306`.
+
+### Tests
+
+Run the automated tests when needed:
 
    ```sh
    dotnet test BarberShop.sln
    ```
-
-### Docker
-
-If you want to run the API through Docker instead:
-
-```sh
-docker compose up --build
-```
-
-This compose setup starts both the API and a MySQL 8 container. The API connects to the database through the Compose service name `mysql`, not `localhost`.
-
-The containerized app exposes ports `8080` and `8081`, and MySQL is exposed on `3306`.
 
 <!-- Links -->
 

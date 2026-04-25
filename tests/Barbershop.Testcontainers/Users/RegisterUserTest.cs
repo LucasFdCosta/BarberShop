@@ -1,9 +1,9 @@
-using System.Net.Http.Json;
 using Barbershop.Testcontainers.Infrastructure;
 using CommomTestUtilities.Factories.Requests;
-using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Shouldly;
+using System.Net.Http.Json;
+using System.Text.Json;
 
 namespace Barbershop.Testcontainers.Users;
 
